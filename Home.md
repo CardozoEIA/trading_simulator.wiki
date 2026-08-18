@@ -2,8 +2,6 @@
 
 Market Navigator AI is an educational web platform for simulating trading strategies on historical S&P 500 market data. The platform is designed to help students understand how systematic trading strategies behave by observing simulated decisions and their consequences, without executing real trades or moving real money.
 
-> The product backlog, including user stories, epics, priorities, estimates, and sprint planning, is maintained in **GitHub Projects**. This wiki intentionally does not duplicate that information. It documents the technical and conceptual information that is not part of the backlog: product vision, architecture, technology stack, repository structure, local setup, environment configuration, data model, development conventions, Git workflow, and domain terminology.
-
 ## Table of Contents
 
 - [Product Vision](#product-vision)
