@@ -454,6 +454,71 @@ Signals represent technical or strategy-related conditions detected during the p
 
 > The conceptual model described here is documentation-level information. The definitive database schema should remain in the Supabase database migrations and configuration rather than being manually duplicated throughout the wiki.
 
+### Investment Strategies
+
+Context: The simulator uses only historical price information from the S&P 500 (an index that represents 500 large U.S. companies) to decide when to buy and when to sell. It does not use news, company reports, or economic data — only how the price has behaved over time.
+
+1. **Trend-following Strategies:** These strategies start from the idea that "if the price has been rising, it will probably keep rising a bit longer."
+- **Moving average crossover:** Imagine calculating the average price of the S&P 500 over the last few days, and also the average over a longer period. When the 'recent' average rises above the 'long-term' average, it's a sign the price is rising strongly, and that's when you buy. When the opposite happens, you sell. It's like comparing the recent pace against the usual pace.
+* When does it buy and when does it sell?: Buy when the short average (a few days) rises above the long average (many days). Sell when the short average falls back below the long one.
+* What can be adjusted?: How many days to use for the 'short' average and how many for the 'long' one (for example, 50 days and 200 days).
+* Data it needs: Only the closing price of each day.
+
+- **MACD:** This is a more elaborate version of the crossover idea above. Instead of comparing two averages directly, it compares how far apart they are and whether that gap is growing or shrinking. It helps spot trend changes a bit earlier.
+* When does it buy and when does it sell?: Buy when one line (MACD) crosses above another line (the 'signal' line); sell when it crosses below.
+* What can be adjusted?: The speed of the two averages being compared, and the speed of the signal line.
+* Data it needs: Only the closing price of each day.
+
+-**Channel breakout (Donchian):** A 'hallway' is drawn between the highest and lowest price of the last several days. If the price breaks out above the hallway, it's a sign something new is happening and it may keep rising, so you buy. If it breaks out below, you sell.
+* When does it buy and when does it sell?: Buy when the price rises above the highest point of the last several days; sell when it falls below the lowest point of the last several days.
+* What can be adjusted?: How many days back to look when drawing the 'hallway' (for example, 20 days).
+* Data it needs: The highest and lowest price of each day.
+
+2. **Strategies that spot exaggerations:** These strategies start from the opposite idea: 'if the price rose or fell too fast, it will probably correct itself.'
+
+-**RSI (exaggeration meter):** RSI is like a thermometer that goes from 0 to 100 and measures whether the price rose or fell 'too fast' over the last few days. If it rose too fast, it will likely cool off soon (sell). If it fell too fast, it will likely bounce back (buy).
+* When does it buy and when does it sell?: Buy when the thermometer reads very low (for example, below 30); sell when it reads very high (for example, above 70).
+* What can be adjusted?: How many days to use to calculate the thermometer, and which numbers count as 'very low' and 'very high'.
+* Data it needs: Only the closing price of each day.
+
+-**Bollinger Bands:** An average price line is drawn, and above and below it two 'bands' are traced that widen or narrow depending on how much the market is moving. If the price touches the lower band, it's probably 'too cheap' for the moment and may bounce back. If it touches the upper band, it may be 'too expensive' and drop.
+* When does it buy and when does it sell?: Buy when the price touches the lower band; sell when it touches the upper band.
+* What can be adjusted?: How many days to use for the average line, and how wide to make the bands.
+* Data it needs: Only the closing price of each day.
+
+3. **Managing risk (not a buy/sell strategy):**
+
+-**ATR (market jumpiness meter):** ATR doesn't tell you when to buy or sell. It measures how 'jumpy' or volatile the market is at a given moment: whether the price is swinging a lot from one day to the next, or staying calm. This information is used to decide how large an investment should be and at what point it makes sense to exit so you don't lose too much if the price moves the wrong way.
+* When does it buy and when does it sell?: It gives no buy or sell signals. It's used to calculate how far from the purchase price to set the loss limit ('stop-loss'), and how much money is reasonable to risk on each trade.
+* What can be adjusted?: How many days to look at to measure jumpiness, and how many times that value is used to set the loss limit.
+* Data it needs: The highest, lowest, and closing price of each day.
+
+4. **Strategies that use trading volume:** These strategies look not only at price, but at how many people are buying or selling each day.
+
+-**OBV (volume tracking):** Volume is the amount of buying and selling activity that happened in a day. OBV keeps adding or subtracting that volume depending on whether the price went up or down that day. The idea is that if a lot of people are buying (high volume) while the price rises, the rise is 'real' and more trustworthy.
+* When does it buy and when does it sell?: If the price and OBV rise together, the uptrend is considered more reliable. If the price rises but OBV doesn't follow, it can be a warning sign that the rise is weak.
+* Data it needs: Closing price and trading volume for each day.
+
+-**Moving averages + volume combined:** This takes the 'moving average crossover' strategy explained earlier, but only acts on it if there was also a lot of trading volume that day. The idea is to avoid 'false alarms': if the crossover happens but almost no one is trading that day, it's less trustworthy.
+* When does it buy and when does it sell?: Follow the moving average crossover signal only if that day's volume is higher than its recent average.
+* What can be adjusted?: The same ones from the moving average crossover, plus how many days to use for the volume average.
+* Data it needs: Closing price and trading volume for each day.
+
+5.** Passive strategies (no guessing involved):**
+
+- **Buy and Hold:** You buy once at the beginning and do nothing else for the rest of the period. It's not about 'guessing' when to buy or sell; it serves as a comparison point to see whether the other strategies actually perform better than simply doing nothing.
+* When does it buy and when does it sell?: Buy once at the start; there are no sell signals.
+* Data it needs: Only the closing price of each day.
+
+- **Periodic contributions (DCA):** Instead of buying everything at once, you buy a small amount every so often (for example, every month), regardless of whether the price is high or low that day. Over time, this averages out the purchase price and removes the pressure of trying to 'guess' the perfect moment.
+* When does it buy and when does it sell?: Buy the same amount of money at fixed regular intervals, with no price condition.
+* Data it needs: Only the closing price of each day.
+
+
+
+
+
+
 ---
 
 ## Development Conventions
