@@ -454,7 +454,7 @@ Signals represent technical or strategy-related conditions detected during the p
 
 > The conceptual model described here is documentation-level information. The definitive database schema should remain in the Supabase database migrations and configuration rather than being manually duplicated throughout the wiki.
 
-### Investment Strategies
+## Investment Strategies
 
 Context: The simulator uses only historical price information from the S&P 500 (an index that represents 500 large U.S. companies) to decide when to buy and when to sell. It does not use news, company reports, or economic data — only how the price has behaved over time.
 
