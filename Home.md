@@ -459,12 +459,12 @@ Signals represent technical or strategy-related conditions detected during the p
 Context: The simulator uses only historical price information from the S&P 500 (an index that represents 500 large U.S. companies) to decide when to buy and when to sell. It does not use news, company reports, or economic data — only how the price has behaved over time.
 
 1. **Trend-following Strategies:** These strategies start from the idea that "if the price has been rising, it will probably keep rising a bit longer."
-- **Moving average crossover:** Imagine calculating the average price of the S&P 500 over the last few days, and also the average over a longer period. When the 'recent' average rises above the 'long-term' average, it's a sign the price is rising strongly, and that's when you buy. When the opposite happens, you sell. It's like comparing the recent pace against the usual pace.
+-**Moving average crossover:** Imagine calculating the average price of the S&P 500 over the last few days, and also the average over a longer period. When the 'recent' average rises above the 'long-term' average, it's a sign the price is rising strongly, and that's when you buy. When the opposite happens, you sell. It's like comparing the recent pace against the usual pace.
 * When does it buy and when does it sell?: Buy when the short average (a few days) rises above the long average (many days). Sell when the short average falls back below the long one.
 * What can be adjusted?: How many days to use for the 'short' average and how many for the 'long' one (for example, 50 days and 200 days).
 * Data it needs: Only the closing price of each day.
 
-- **MACD:** This is a more elaborate version of the crossover idea above. Instead of comparing two averages directly, it compares how far apart they are and whether that gap is growing or shrinking. It helps spot trend changes a bit earlier.
+-**MACD:** This is a more elaborate version of the crossover idea above. Instead of comparing two averages directly, it compares how far apart they are and whether that gap is growing or shrinking. It helps spot trend changes a bit earlier.
 * When does it buy and when does it sell?: Buy when one line (MACD) crosses above another line (the 'signal' line); sell when it crosses below.
 * What can be adjusted?: The speed of the two averages being compared, and the speed of the signal line.
 * Data it needs: Only the closing price of each day.
@@ -506,11 +506,11 @@ Context: The simulator uses only historical price information from the S&P 500 (
 
 5.** Passive strategies (no guessing involved):**
 
-- **Buy and Hold:** You buy once at the beginning and do nothing else for the rest of the period. It's not about 'guessing' when to buy or sell; it serves as a comparison point to see whether the other strategies actually perform better than simply doing nothing.
+-**Buy and Hold:** You buy once at the beginning and do nothing else for the rest of the period. It's not about 'guessing' when to buy or sell; it serves as a comparison point to see whether the other strategies actually perform better than simply doing nothing.
 * When does it buy and when does it sell?: Buy once at the start; there are no sell signals.
 * Data it needs: Only the closing price of each day.
 
-- **Periodic contributions (DCA):** Instead of buying everything at once, you buy a small amount every so often (for example, every month), regardless of whether the price is high or low that day. Over time, this averages out the purchase price and removes the pressure of trying to 'guess' the perfect moment.
+-**Periodic contributions (DCA):** Instead of buying everything at once, you buy a small amount every so often (for example, every month), regardless of whether the price is high or low that day. Over time, this averages out the purchase price and removes the pressure of trying to 'guess' the perfect moment.
 * When does it buy and when does it sell?: Buy the same amount of money at fixed regular intervals, with no price condition.
 * Data it needs: Only the closing price of each day.
 
