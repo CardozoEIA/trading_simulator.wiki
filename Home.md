@@ -654,6 +654,63 @@ Create a Pull Request and review the changes before merging.
 
 ---
 
+Sprint Goals
+Sprint 1 Goal (US-01, US-02, US-03)
+
+Enable students to create an account, sign in securely, and configure the asset and historical period for their first simulation — establishing the authentication foundation and the entry point of the simulation workflow.
+
+Sprint 2 Goal (US-04, US-05, US-06, US-07)
+
+Enable students to fully configure a simulation — capital, strategy, and risk limits — review it in a single confirmation step, and launch it while tracking its execution status in real time.
+
+Sprint 3 Goal (US-08, US-09, US-10, US-11)
+
+Enable the platform to process historical market data, run a trading strategy deterministically against it, convert its decisions into simulated trades, and make every decision and trade fully traceable for later review.
+
+Definition of Done
+
+A user story is considered Done when all of the following conditions are met:
+
+Functionality
+
+All acceptance criteria defined for the story are implemented and verified.
+The feature works end-to-end against the real backend (no mocked data left in the final implementation).
+Edge cases and invalid inputs are handled explicitly, not left to fail silently.
+
+Code quality
+
+Code follows the existing project conventions (naming, folder structure, error handling patterns already established).
+No duplicated logic where a shared service/utility already exists for that purpose.
+No commented-out code, debug print/console.log statements, or temporary test scaffolding left in the final commit.
+
+Testing
+
+Core business logic (validations, calculations, decision rules) has automated tests covering at least the main valid case and one invalid/edge case.
+All existing automated tests still pass after the change.
+The feature has been manually tested by the developer in the running application before marking the story as done.
+
+Backend contract
+
+Any new or modified API endpoint is documented (request/response shape) and matches what the frontend actually consumes.
+Input validation and error responses follow the project's existing conventions (clear detail messages, appropriate HTTP status codes).
+
+Frontend
+
+The UI follows the project's established design system (colors, typography, spacing) rather than default browser styling.
+Forms provide inline validation feedback and disable/guard against invalid submissions.
+The screen is usable on both desktop and mobile widths.
+User-facing text is in English, per course requirements.
+
+Version control
+
+Work is committed with clear, descriptive commit messages (English or Spanish, but never containing inappropriate language).
+The story's code is merged into main before the sprint review, via pull request.
+
+Security & data
+
+No secrets, credentials, or API keys are committed to the repository.
+Protected routes/endpoints require authentication where applicable.
+
 ## Related Resources
 
 - **GitHub Projects:** Source of truth for the product backlog, user stories, epics, priorities, estimates, and sprint planning.
