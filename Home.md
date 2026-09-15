@@ -655,17 +655,20 @@ Create a Pull Request and review the changes before merging.
 ---
 
 # Sprint Goals
-## Sprint 1 Goal (US-01, US-02, US-03)
+## Sprint 1 Goal
+Produce the initial product backlog for Market Navigator AI, breaking the course project down into epics and user stories with acceptance criteria, priorities and estimates to guide the following sprints.
 
+## Sprint 2 Goal (US-01, US-02, US-03)
 Enable students to create an account, sign in securely, and configure the asset and historical period for their first simulation — establishing the authentication foundation and the entry point of the simulation workflow.
 
-## Sprint 2 Goal (US-04, US-05, US-06, US-07)
-
+## Sprint 3 Goal (US-04, US-05, US-06, US-07)
 Enable students to fully configure a simulation — capital, strategy, and risk limits — review it in a single confirmation step, and launch it while tracking its execution status in real time.
 
-## Sprint 3 Goal (US-08, US-09, US-10, US-11, US-12)
+## Sprint 4 Goal (US-08, US-09, US-10, US-11, US-12)
+Enable the platform to process historical market data, run a trading strategy deterministically against it, convert its decisions into simulated trades while enforcing the configured risk limits, and make every decision and trade fully traceable for later review.
 
-Enable the platform to process historical market data, run a trading strategy deterministically against it, convert its decisions into simulated trades, and make every decision and trade fully traceable for later review.
+## Sprint 5 Goal (US-13, US-14, US-19, US-20)
+Enable the simulation engine to enforce risk limits end-to-end, surface a first results view on top of the executed simulation, and lay the technical-signal groundwork the AI agent needs, while beginning work on the agent itself.
 
 # Definition of Done
 
