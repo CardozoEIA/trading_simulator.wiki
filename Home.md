@@ -663,7 +663,7 @@ Enable students to create an account, sign in securely, and configure the asset 
 
 Enable students to fully configure a simulation — capital, strategy, and risk limits — review it in a single confirmation step, and launch it while tracking its execution status in real time.
 
-## Sprint 3 Goal (US-08, US-09, US-10, US-11)
+## Sprint 3 Goal (US-08, US-09, US-10, US-11, US-12)
 
 Enable the platform to process historical market data, run a trading strategy deterministically against it, convert its decisions into simulated trades, and make every decision and trade fully traceable for later review.
 
@@ -685,8 +685,6 @@ No commented-out code, debug print/console.log statements, or temporary test sca
 
 ## Testing
 
-Core business logic (validations, calculations, decision rules) has automated tests covering at least the main valid case and one invalid/edge case.
-All existing automated tests still pass after the change.
 The feature has been manually tested by the developer in the running application before marking the story as done.
 
 ## Backend contract
@@ -703,9 +701,7 @@ User-facing text is in English, per course requirements.
 
 ## Version control
 
-Work is committed with clear, descriptive commit messages (English or Spanish, but never containing inappropriate language).
-The story's code is merged into main before the sprint review, via pull request.
-
+Work is committed with clear, descriptive commit messages 
 ## Security & data
 
 No secrets, credentials, or API keys are committed to the repository.
