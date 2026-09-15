@@ -49,6 +49,8 @@ When the simulation evaluates a decision, the relevant context can include:
 
 The objective is for an explanation to be based on the same information that was available when the simulated decision was made, rather than introducing information from outside the simulation context.
 
+## Product goal
+Deliver a fully working end-to-end trading simulation platform — from configuration through execution to an AI agent that explains the resulting decisions — so that students can run and understand systematic S&P 500 trading strategies on historical data without any real trades or capital at risk.
 ---
 
 ## Architecture
