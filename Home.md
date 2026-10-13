@@ -672,6 +672,12 @@ Enable the platform to process historical market data, run a trading strategy de
 ## Sprint 5 Goal (US-13, US-14, US-19, US-20)
 Enable the simulation engine to enforce risk limits end-to-end, surface a first results view on top of the executed simulation, and lay the technical-signal groundwork the AI agent needs, while beginning work on the agent itself.
 
+## Sprint 6 Goal (US-15, US-16, US-17, US-18, US-22, US-25, US-26)
+Turn the results of a simulation into a complete, explorable analysis: show how the capital evolved, standard performance metrics and a buy & hold benchmark, let students revisit any past simulation, and evolve the AI agent from one-shot explanations into a conversational, persistent and proactive assistant that highlights what matters in each run.
+
+## Sprint 7 Goal (US-27, US-28, US-29, US-30, US-31, US-31)
+Make the AI agent a trustworthy tutor that can also act on the student's behalf: ground its conceptual answers in a curated knowledge base, show exactly which data backs every explanation, compare the student's own simulations, produce a shareable report of a run, and let the student explore what-if scenarios or set up a new simulation in natural language, always confirming before anything runs.
+
 # Definition of Done
 
 A user story is considered Done when all of the following conditions are met:
