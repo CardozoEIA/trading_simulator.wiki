@@ -5,12 +5,12 @@
 
   |  
 -- | --
-Team | Team [number] — Market Navigator AI
+Team | Team 6 — Market Navigator AI
 Members | Santiago Cardozo · Lucas Henao · Luciano Jaramillo
 Institution | Universidad EIA — Systems Engineering, 7th semester
 Live app | Frontend: https://tradingsimulator-delta.vercel.app · API: https://trading-simulator-papr.onrender.com (Swagger)
 Repository | https://github.com/CardozoEIA/trading_simulator
-Product backlog | GitHub Projects: [link to the project board]
+Product backlog | GitHub Projects: https://github.com/users/CardozoEIA/projects/1/views/2
 
 
 <blockquote>
