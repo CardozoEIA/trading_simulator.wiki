@@ -1,255 +1,292 @@
-# Market Navigator AI — Wiki
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Market Navigator AI — Wiki</h1>
+<p>Market Navigator AI is an educational web platform where students backtest trading strategies on historical S&amp;P 500 data and learn <strong>why</strong> each simulated decision happened, guided by a system of AI agents. It never connects to a broker, executes real orders or moves real money.</p>
 
-Market Navigator AI is an educational web platform for simulating trading strategies on historical S&P 500 market data. The platform is designed to help students understand how systematic trading strategies behave by observing simulated decisions and their consequences, without executing real trades or moving real money.
+  |  
+-- | --
+Team | Team [number] — Market Navigator AI
+Members | Santiago Cardozo · Lucas Henao · Luciano Jaramillo
+Institution | Universidad EIA — Systems Engineering, 7th semester
+Live app | Frontend: https://tradingsimulator-delta.vercel.app · API: https://trading-simulator-papr.onrender.com (Swagger)
+Repository | https://github.com/CardozoEIA/trading_simulator
+Product backlog | GitHub Projects: [link to the project board]
+
+
+<blockquote>
+<p>This wiki documents stable technical and conceptual information. The backlog itself lives in GitHub Projects. When the architecture or conventions change, update this page.</p>
+</blockquote></body></html><!--EndFragment-->
+</body>
+</html># Market Navigator AI — Wiki
+
+Market Navigator AI is an educational web platform where students backtest trading strategies on historical S&P 500 data and learn **why** each simulated decision happened, guided by a system of AI agents. It never connects to a broker, executes real orders or moves real money.
+
+| | |
+|---|---|
+| **Team** | _Team [number]_ — Market Navigator AI |
+| **Members** | Santiago Cardozo · Lucas Henao · Luciano Jaramillo |
+| **Institution** | Universidad EIA — Systems Engineering, 7th semester |
+| **Live app** | Frontend: <https://tradingsimulator-delta.vercel.app/> · API: <https://trading-simulator-papr.onrender.com/> ([[Swagger](https://trading-simulator-papr.onrender.com/docs)](https://trading-simulator-papr.onrender.com/docs)) |
+| **Repository** | <https://github.com/CardozoEIA/trading_simulator> |
+| **Product backlog** | GitHub Projects: _[link to the project board]_ |
 
 ## Table of Contents
 
-- [Product Vision](#product-vision)
-- [Architecture](#architecture)
-- [Technology Stack](#technology-stack)
-- [Repository Structure](#repository-structure)
-- [Local Setup](#local-setup)
-- [Environment Variables](#environment-variables)
-- [Data Model](#data-model)
-- [Development Conventions](#development-conventions)
-- [Git and Branching Workflow](#git-and-branching-workflow)
-- [Domain Glossary](#domain-glossary)
-- [Related Resources](#related-resources)
+- [[Problem](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#problem)](#problem)
+- [[Product Vision](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#product-vision)](#product-vision)
+- [[Product Goal](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#product-goal)](#product-goal)
+- [[Sprint Goals](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#sprint-goals)](#sprint-goals)
+- [[Last Sprint (Sprint 7)](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#last-sprint-sprint-7)](#last-sprint-sprint-7)
+- [[Architecture](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#architecture)](#architecture)
+- [[How the Agents Work](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#how-the-agents-work)](#how-the-agents-work)
+- [[Technology Stack](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#technology-stack)](#technology-stack)
+- [[Repository Structure](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#repository-structure)](#repository-structure)
+- [[Local Setup](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#local-setup)](#local-setup)
+- [[Environment Variables](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#environment-variables)](#environment-variables)
+- [[Data Model](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#data-model)](#data-model)
+- [[Trading Strategies](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#trading-strategies)](#trading-strategies)
+- [[Quality and Evaluation](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#quality-and-evaluation)](#quality-and-evaluation)
+- [[Known Limitations](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#known-limitations)](#known-limitations)
+- [[Future Work](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#future-work)](#future-work)
+- [[Development Conventions](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#development-conventions)](#development-conventions)
+- [[Git and Branching Workflow](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#git-and-branching-workflow)](#git-and-branching-workflow)
+- [[Definition of Done](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#definition-of-done)](#definition-of-done)
+- [[Domain Glossary](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#domain-glossary)](#domain-glossary)
+- [[Links and Required Material](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#links-and-required-material)](#links-and-required-material)
+
+---
+
+## Problem
+
+Students who want to learn trading have two poor options:
+
+- **Practice with real money**, and risk losing it while they are still learning.
+- **Use a generic backtesting tool**, which shows results (a final return, a list of trades) but does not explain **why** each buy or sell happened, how risk limits affected the run, or whether the strategy was actually better than doing nothing.
+
+The result is that students see numbers without understanding the reasoning behind them.
+
+**Market Navigator AI** gives students a risk-free environment to test systematic strategies on real historical data, together with AI agents that explain every decision using only the data of the student's own simulation.
 
 ---
 
 ## Product Vision
 
-Market Navigator AI is an educational platform for learning about trading through historical-data simulation.
+A student configures a simulation; the system processes historical market data chronologically without executing real transactions; and the agents help the student understand what happened.
 
-A student configures a trading simulation and the system processes historical market data without executing real transactions. The purpose is to provide a controlled environment in which students can observe how trading rules behave under historical market conditions.
+The simulation flow is:
 
-The conceptual simulation flow is:
-
-1. Select the market data and historical period.
-2. Configure the simulation parameters.
-3. Apply the selected trading strategy to historical data.
-4. Evaluate each simulated decision according to the configured rules and risk constraints.
-5. Record the resulting virtual operations in the simulated portfolio.
-6. Review the simulation results and performance.
-7. Compare the strategy with a reference benchmark.
-8. Use natural-language explanations to understand specific simulated decisions.
-
-The platform is strictly educational. It does not connect to a broker, execute real orders, or move real money.
+1. Select the asset (S&P 500) and the historical period.
+2. Configure the initial capital and one or more strategies — with the form or by **describing the simulation in plain language**.
+3. Configure the risk limits (stop-loss, maximum position size, maximum drawdown) and confirm.
+4. The engine applies the strategies day by day, the risk manager evaluates every decision, and accepted decisions become virtual trades in a simulated portfolio. The run stops automatically if the maximum drawdown is reached.
+5. Review the results: equity curve with every trade, performance metrics, comparison with buy & hold and the **highlights** the agent surfaces automatically.
+6. Talk to the agents: explain a specific decision, compare two runs, try a **what-if** with a different risk limit, generate a **report**, or ask questions about the student's own documents.
 
 ### Decision Context
 
-When the simulation evaluates a decision, the relevant context can include:
-
-- Market price available at that point in time.
-- Technical indicators calculated from the available historical information.
-- Signals generated by the strategy.
-- Trading rules defined by the strategy.
-- Risk constraints applied by the risk-management component.
-
-The objective is for an explanation to be based on the same information that was available when the simulated decision was made, rather than introducing information from outside the simulation context.
+Every decision is stored with the context that was available at that moment: price, technical indicators, strategy signals and the risk rule that accepted or rejected it. Explanations are built only from that recorded context, never from information outside the simulation.
 
 ---
-## Product goal
-Deliver a fully working end-to-end trading simulation platform — from configuration through execution to an AI agent that explains the resulting decisions — so that students can run and understand systematic S&P 500 trading strategies on historical data without any real trades or capital at risk.
+
+## Product Goal
+
+Deliver a fully working end-to-end trading simulation platform — from configuration through execution to AI agents that explain the resulting decisions — so that students can run and understand systematic S&P 500 trading strategies on historical data without any real trades or capital at risk.
+
+---
+
+## Sprint Goals
+
+| Sprint | Goal | User stories |
+|---|---|---|
+| 1 | Produce the initial product backlog for Market Navigator AI, breaking the course project down into epics and user stories with acceptance criteria, priorities and estimates to guide the following sprints. | Backlog |
+| 2 | Enable students to create an account, sign in securely, and configure the asset and historical period for their first simulation — establishing the authentication foundation and the entry point of the simulation workflow. | US-01, US-02, US-03 |
+| 3 | Enable students to fully configure a simulation — capital, strategy, and risk limits — review it in a single confirmation step, and launch it while tracking its execution status in real time. | US-04, US-05, US-06, US-07 |
+| 4 | Enable the platform to process historical market data, run a trading strategy deterministically against it, convert its decisions into simulated trades while enforcing the configured risk limits, and make every decision and trade fully traceable for later review. | US-08, US-09, US-10, US-11, US-12 |
+| 5 | Enable the simulation engine to enforce risk limits end-to-end, surface a first results view on top of the executed simulation, and lay the technical-signal groundwork the AI agent needs, while beginning work on the agent itself. | US-13, US-14, US-19, US-20 |
+| 6 | Turn the results of a simulation into a complete, explorable analysis: show how the capital evolved, standard performance metrics and a buy & hold benchmark, let students revisit any past simulation, and evolve the AI agent from one-shot explanations into a conversational, persistent and proactive assistant that highlights what matters in each run. | US-15, US-16, US-17, US-18, US-22, US-25, US-26 |
+| 7 | Make the AI agent a trustworthy tutor that can also act on the student's behalf: ground its answers in a knowledge base built from the student's own documents, show the sources behind its answers, compare the student's own simulations, produce a shareable report of a run, and let the student explore what-if scenarios or set up a new simulation in natural language, always confirming before anything runs — and deliver the whole platform containerized and deployed to the cloud. | US-27 to US-36 |
+
+---
+
+## Last Sprint (Sprint 7)
+
+| ID | User story | Status |
+|---|---|---|
+| US-27 | As a student, I want to ask the agent to compare two of my past simulations so that I can understand which configuration performed better and why | Done |
+| US-28 | As a student, I want to ask the agent to re-evaluate a simulation with a changed parameter so that I can explore alternatives conversationally | Done |
+| US-29 | As a student, I want to set up a simulation by describing it in natural language so that I can configure it without filling every field by hand | Done |
+| US-30 | As a student, I want to ask the agent questions about my knowledge base, answered only from the documents it contains, so that I get grounded answers and never invented ones | Done |
+| US-31 | As a student, I want to see which data the agent used for each explanation so that I can trust it is not inventing anything | Partially done — RAG answers show their sources, every agent output goes through a verification node, and every agent run can be traced with Langfuse; a per-explanation trace view inside the UI is future work |
+| US-32 | As a student, I want the agent to generate a shareable summary report of a simulation so that I can review or submit it | Done |
+| US-33 | As a student, I want to upload documents (PDF, DOCX, TXT, Markdown, CSV) so that the agent can answer questions about my own material | Done |
+| US-34 | As a student, I want to see and delete my uploaded documents so that I control what the agent knows | Done |
+| US-35 | As a team, we want the backend and the frontend containerized and deployed to the cloud so that anyone can use the application through public URLs | Done |
+| US-36 | As a team, we want the repository and the delivery material complete so that the work can be evaluated | Done |
+
+Also delivered in this sprint, outside the stories: deleting one or several simulations from the history, a reorganized results page, an on-topic guard for every agent (questions unrelated to trading or the student's simulations get a fixed reply), optional Langfuse tracing, and the agent and architecture diagrams generated from the code.
+
+---
 
 ## Architecture
 
-The project uses a three-layer architecture composed of an Angular frontend, a FastAPI backend, and Supabase services.
+![[Market Navigator AI system architecture](https://raw.githubusercontent.com/CardozoEIA/trading_simulator/main/docs/architecture.png)](https://raw.githubusercontent.com/CardozoEIA/trading_simulator/main/docs/architecture.png)
 
-```text
-┌─────────────────────┐
-│       Angular       │
-│      Frontend       │
-│                     │
-│  src/app            │
-│  ├── core           │
-│  ├── features       │
-│  ├── models         │
-│  └── shared         │
-└──────────┬──────────┘
-           │
-           │ HTTP / REST
-           ▼
-┌─────────────────────┐
-│       FastAPI       │
-│       Backend       │
-│                     │
-│  app/               │
-│  ├── core           │
-│  ├── modules        │
-│  │   ├── auth       │
-│  │   ├── backtest   │
-│  │   └── users      │
-│  ├── services_market_data/
-│  └── main.py        │
-└──────────┬──────────┘
-           │
-           │ Supabase client/API
-           ▼
-┌─────────────────────┐
-│      Supabase       │
-│                     │
-│ Authentication      │
-│ PostgreSQL          │
-│ Historical data     │
-└─────────────────────┘
+```mermaid
+flowchart LR
+    U[Student / browser] -->|HTTPS| FE[Angular 20 SPA<br/>Vercel]
+    FE -->|REST + JWT · SSE| API[FastAPI backend + LangGraph agents<br/>Render · Docker]
+    API -->|validate JWT| SA[(Supabase Auth)]
+    API -->|SQL / RPC · LangGraph checkpoints| DB[(Supabase Postgres<br/>+ pgvector)]
+    API -->|chat + embeddings<br/>Cloudflare Tunnel| OL[Ollama on a team machine<br/>qwen2.5:7b · nomic-embed-text]
+    YF[Yahoo Finance · yfinance<br/>one-time ingestion] -->|historical_data| DB
+    API -.->|optional traces| LF[Langfuse<br/>self-hosted]
 ```
 
-### Frontend
+### Layers
 
-Angular is responsible for the user interface and interaction with the application.
+- **Frontend — Angular 20 on Vercel.** User interface only: authentication, simulation setup, risk configuration, status and results (equity chart with lightweight-charts, metrics, benchmark, highlights), history and comparison, agent chat with streaming, reports, and the knowledge base. It talks to the backend through REST with a JWT and never accesses the database directly.
+- **Backend — FastAPI (Python) in Docker on Render.** Three parts:
+  - **API modules** (`app/modules/`): one package per feature, `routes → service`. Every protected route requires a valid JWT and every query is scoped to the authenticated user.
+  - **Simulation engine** (`app/services/`): historical data, indicators, strategies with a threshold engine, risk manager, virtual portfolio, equity curve and buy & hold benchmark. Deterministic and reproducible.
+  - **AI agents** (`app/agents/`): 8 LangGraph graphs (see [[How the Agents Work](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#how-the-agents-work)](#how-the-agents-work)).
+- **Data — Supabase.** Supabase Auth for accounts and JWT; PostgreSQL for configurations, simulations, decisions, trades, signals, equity curves, insights and the agents' memory; **pgvector** for the document embeddings used by the knowledge agent. Row-level security isolates each user's data.
+- **Local AI model — Ollama on a team machine.** `qwen2.5:7b` (reasoning, tool calling, JSON routing, writing) and `nomic-embed-text` (embeddings). It is reached from Render through a **Cloudflare Tunnel**, so there is no paid AI API and the data does not go to a third-party model provider.
+- **Market data — Yahoo Finance (yfinance).** A one-time ingestion script loads S&P 500 history into `historical_data`; simulations never call an external API at run time.
+- **Observability — Langfuse (optional, self-hosted).** Traces of every agent run: nodes executed, model calls and tool calls with inputs and outputs.
 
-The frontend communicates with FastAPI through HTTP/REST requests. The frontend should not contain backend business logic or access the database directly.
+Rule of dependencies in the backend: `routes → service → agents / vectorstore / services → Supabase`. Routes never touch the database directly. More detail: [`[docs/architecture.md](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/architecture.md)`](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/architecture.md).
 
-The Angular application is organized into:
+---
 
-- `core` — application-wide functionality and infrastructure.
-- `features` — functional areas of the application.
-- `models` — frontend data models and interfaces.
-- `shared` — reusable components and functionality.
+## How the Agents Work
 
-### Backend
+![[How the agents work](https://raw.githubusercontent.com/CardozoEIA/trading_simulator/main/docs/agents/graphs/overview.png)](https://raw.githubusercontent.com/CardozoEIA/trading_simulator/main/docs/agents/graphs/overview.png)
 
-FastAPI provides the REST API and centralizes backend application logic.
+The agentic part of the platform is a set of **8 LangGraph graphs** that share one local model. Each one is started by a specific action of the student (or by an event), and some reuse others.
 
-The backend is organized by domain:
+```mermaid
+flowchart TB
+    T1(["Explain button"]) --> EXP
+    T2(["Simulation finishes"]) --> INS
+    T3(["Chat question"]) --> SUP
+    T4(["Compare in History"]) --> CMP
+    T5(["Generate report"]) --> REP
+    T6(["Describe a simulation"]) --> SET
+    T7(["Knowledge question"]) --> KNO
 
-- `core` — shared backend configuration and infrastructure.
-- `modules/auth` — authentication functionality.
-- `modules/backtest` — backtesting and simulation-configuration functionality.
-- `modules/users` — user-related functionality.
-- `services_market_data` — market and historical-data services.
-- `main.py` — FastAPI application entry point.
+    EXP["<b>explain</b><br/>agent ⇄ tools (ReAct)"]
+    INS["<b>insights</b><br/>gather_facts → explain → verify"]
+    SUP{"<b>chat supervisor</b><br/>router → JSON route"}
+    CMP["<b>compare</b><br/>fetch_a ∥ fetch_b → diff<br/>→ explain → verify"]
+    REP["<b>report</b><br/>gather_facts → write → verify"]
+    SET["<b>setup</b><br/>extract → validate<br/>→ ask_missing | propose"]
+    KNO["<b>knowledge (RAG)</b><br/>validate_intent → retrieve → grade<br/>→ generate | refuse → save_history"]
 
-This organization allows additional simulation functionality to be incorporated into the existing backend without creating unnecessary independent services.
+    SUP -->|a specific day| EXP
+    SUP -->|overview| SUM["insights_agent<br/>highlights summary"]
+    SUP -->|vs buy &amp; hold| ANS["answer"]
+    SUP -->|what is X?| CON["conceptual_agent<br/>glossary + memory"]
+    SUP -->|compare runs| CMP
+    SUP -->|try another risk limit| PROP["propose_change<br/>proposal + plan"]
+    SUP -->|"off-topic · unclear"| FIX["off_topic · clarify<br/>fixed reply"]
 
-### Supabase
+    PROP --> H1{{"Student presses<br/>Run what-if"}}
+    H1 --> WI["<b>what-if</b><br/>load → copy → run<br/>→ compare | fallback"]
+    WI -->|original vs copy| CMP
+    SET --> H2{{"Student presses<br/>Use these values"}}
+    H2 --> FORM["Normal setup steps<br/>config → risk → confirm"]
+```
 
-Supabase provides the PostgreSQL database and authentication services used by the application.
+| Agent | Story | What it does | Agentic pattern | Main tools / data |
+|---|---|---|---|---|
+| **explain** | US-20 | Explains the decision of one day. The model chooses which tools to call until it has what it needs. | Tool calling / ReAct | `get_price`, `get_decision`, `get_indicators`, `get_risk_config`, `get_market_regime` |
+| **chat** | US-22, US-25 | A supervisor classifies each question and routes it to a specialist node; remembers the conversation across sessions. | Router / supervisor, persistent memory, retrieval-augmented memory | `summarize_simulation`, `buy_and_hold_comparison`, glossary, explain and compare graphs |
+| **insights** | US-26 | When a simulation finishes, highlights what matters (best and worst trade, largest drop, buy & hold, early stop) and explains each point in a pop-up. | Event-triggered agent + verification | `get_run_overview`, `find_highlights` |
+| **compare** | US-27 | Compares two of the student's simulations: fetches both in parallel, code computes the differences, the model explains the likely drivers. | Multi-tool orchestration over the student's own data | `list_simulations`, `simulation_slice` |
+| **what-if** | US-28 | Proposes a plan for "what if the stop-loss were 3%?"; after confirmation, runs a copy with the new value and compares it with the original. | Planning + human-in-the-loop | copy of the configuration, `start_simulation`, compare graph |
+| **setup** | US-29 | Turns a plain-language description into a valid configuration; asks back for anything missing. | Structured output + human-in-the-loop | configuration and risk validation |
+| **report** | US-32 | Writes a shareable report of a simulation (setup, performance, key decisions, benchmark). | Generation with verification | `load_report_data` |
+| **knowledge** | US-30, US-33 | Answers only from the student's uploaded documents and the trading glossary; refuses when the information is not there and cites its sources. | RAG + sufficiency evaluation | pgvector search, `nomic-embed-text` |
 
-Database access is handled through the backend rather than directly from the Angular application.
+### Design principles
 
-Where applicable, database access should enforce user-level isolation through appropriate authorization and Row Level Security policies.
+- **Code computes, the model only writes.** Numbers, dates, differences, highlights and selections are computed in Python; the model turns them into plain language. This keeps a small local model (7B) reliable.
+- **Verification before answering.** A `verify` node rejects any number or date not present in the computed facts, comparisons stated the wrong way round and promises about future results; the model gets one retry, then the text is dropped.
+- **Human in the loop.** No agent runs, saves or changes anything on its own: the what-if runs only after **Run what-if**, and a described setup only pre-fills the form the student then confirms. The original simulation is never modified.
+- **Own data only.** Every tool checks that the simulation, configuration or document belongs to the authenticated student.
+- **On topic only.** Questions unrelated to trading, the student's simulations or the platform, and prompt-injection attempts, get a fixed reply.
+- **Graceful degradation.** If Ollama is down or slow, the endpoint returns a clear 503 and the rest of the page keeps working.
 
-### Simulation Engine
+### Hallucination control in the knowledge agent
 
-The simulation engine belongs inside the backend application architecture. It is not treated as a separate microservice for the current project architecture.
+1. Minimum similarity threshold when retrieving.
+2. Dedicated sufficiency node (`grade`) before any answer is generated.
+3. Prompt restricted to the retrieved context.
+4. Explicit refusal with a fixed text: *"No tengo suficiente información en mi base de conocimiento para responder esa pregunta."*
+5. Sources (file, page, snippet) shown with every answer.
 
-The engine is conceptually responsible for processing historical market data chronologically and maintaining the state of the simulated portfolio.
-
-### Risk Management
-
-Risk management is part of the simulation domain. It evaluates simulated decisions against configured constraints such as:
-
-- Stop-loss.
-- Maximum position size.
-- Maximum drawdown.
-
-The risk-management logic should be applied before a virtual operation is accepted by the simulation.
+One diagram per agent, with its nodes, edges and the tools each node uses: [`[docs/agents.md](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/agents.md)`](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/agents.md). The node structure is exported from the code with `python -m scripts.export_agent_graphs` (from `backend/`).
 
 ---
 
 ## Technology Stack
 
-| Layer | Technology |
-|---|---|
-| Frontend | Angular |
-| Frontend language | TypeScript |
-| Backend | FastAPI |
-| Backend language | Python |
-| Database | PostgreSQL through Supabase |
-| Authentication | Supabase Auth |
-| API | HTTP / REST |
-| Forms | Angular Reactive Forms |
-| Historical market data | S&P 500 historical data |
-| Historical-data source | Yahoo Finance through the project's data-loading functionality |
-
-Angular was selected as the frontend framework instead of React. The technology choice reflects the team's familiarity with Angular and does not change the conceptual product architecture.
-
-Additional libraries for charting, technical indicators, or AI providers should be documented here when they are formally selected as project dependencies.
+| Area | Technology | Why |
+|---|---|---|
+| Frontend | Angular 20 + TypeScript | Team familiarity; routing, reactive forms, HTTP interceptors and guards built in. |
+| Charts | lightweight-charts 4.2.3 | Built for financial charts: trade markers, zoom, tooltips. |
+| Backend | Python + FastAPI | One language for API, data analysis and agents; Pydantic validation, automatic Swagger, SSE streaming. |
+| Data processing | pandas + NumPy | Standard for time series and indicator calculations. |
+| Database / Auth | Supabase (PostgreSQL, Auth, row-level security) | Relational data, authentication and per-user isolation in one managed free service. |
+| Vector store | pgvector (Supabase) | Embeddings for RAG in the same database; no separate vector service. |
+| Agents | LangGraph + LangChain | Agents as graphs: routing, retry loops, tool calling, persistent memory, human confirmation. |
+| LLM runtime | Ollama · `qwen2.5:7b` · `nomic-embed-text` | Local model: no paid API, data stays with the team, required by the course. |
+| Market data | Yahoo Finance via yfinance | Free S&P 500 history, ingested once. |
+| Containers | Docker + Docker Compose | Same environment locally and in production. |
+| Hosting | Vercel (frontend), Render (backend) | Free tiers, public HTTPS URLs, deploy from GitHub. |
+| Tunnel | Cloudflare Tunnel | Exposes the local Ollama to the cloud backend without opening ports. |
+| Tracing | Langfuse (optional, self-hosted) | Real traces of every agent run. |
+| Tests | pytest (+ Angular tests) | Engine, API and agents; agents tested with a fake model. |
+| Management | GitHub Projects, Issues, Pull Requests, Wiki | Backlog, sprint tracking and reviews. |
 
 ---
 
 ## Repository Structure
 
-The repository is organized into separate frontend and backend applications:
-
 ```text
 trading_simulator/
-│
 ├── backend/
-│   ├── .venv/
 │   ├── app/
-│   │   ├── __pycache__/
-│   │   ├── core/
-│   │   ├── modules/
-│   │   │   ├── __pycache__/
-│   │   │   ├── auth/
-│   │   │   ├── backtest/
-│   │   │   ├── users/
-│   │   │   └── __init__.py
-│   │   ├── services_market_data/
-│   │   └── main.py
-│   ├── .env
+│   │   ├── main.py            FastAPI app, CORS, routers, lifespan
+│   │   ├── core/              settings, Supabase clients, auth dependency (get_current_user)
+│   │   ├── modules/           one package per feature (routes → service → schema):
+│   │   │                      auth, users, backtest, risk, simulations, decisions, signals,
+│   │   │                      portfolio, results, insights, chat, compare, whatif, setup,
+│   │   │                      report, agent, documents, knowledge
+│   │   ├── agents/            LangGraph graphs: explain, chat, insights, compare, report,
+│   │   │                      setup, whatif, knowledge + common (llm, scope, tracing)
+│   │   ├── services/          pure computation: historical_data, market_data, indicators,
+│   │   │                      strategy, benchmark
+│   │   └── vectorstore/       embeddings + pgvector repository
+│   ├── migrations/            SQL migrations (001–004)
+│   ├── scripts/               export_agent_graphs, evaluate_knowledge, calibrate_threshold
+│   ├── tests/                 pytest, mirrors app/
+│   ├── Dockerfile
 │   └── requirements.txt
-│
-└── frontend/
-    ├── .angular/
-    ├── node_modules/
-    ├── public/
-    ├── src/
-    │   └── app/
-    │       ├── core/
-    │       ├── features/
-    │       ├── models/
-    │       ├── shared/
-    │       ├── app.config.ts
-    │       ├── app.css
-    │       ├── app.html
-    │       ├── app.routes.ts
-    │       ├── app.spec.ts
-    │       └── app.ts
-    ├── environments/
-    ├── index.html
-    ├── main.ts
-    └── styles.css
+├── frontend/
+│   ├── src/app/
+│   │   ├── core/              api services, auth (guard, interceptor)
+│   │   ├── features/          auth, dashboard, simulation (config, risk, confirm, status,
+│   │   │                      results, history, compare, chat), knowledge
+│   │   ├── models/            interfaces by domain
+│   │   └── shared/            charts (equity chart), ui (alert, help hint, step indicator)
+│   ├── Dockerfile             build + nginx
+│   └── nginx.conf
+├── docs/                      architecture, agents (+ diagrams), tracing, evaluation,
+│                              knowledge glossary, screenshots, technical report, slides
+├── docker-compose.yml
+└── .env.example
 ```
-
-### Backend Directory Responsibilities
-
-```text
-backend/app/
-├── core/
-├── modules/
-│   ├── auth/
-│   ├── backtest/
-│   └── users/
-├── services_market_data/
-└── main.py
-```
-
-- `core/` contains shared backend infrastructure and configuration.
-- `modules/auth/` contains authentication-related code.
-- `modules/backtest/` contains backtesting-related functionality.
-- `modules/users/` contains user-related functionality.
-- `services_market_data/` contains functionality related to market and historical data.
-- `main.py` creates and exposes the FastAPI application.
-
-### Frontend Directory Responsibilities
-
-```text
-frontend/src/app/
-├── core/
-├── features/
-├── models/
-└── shared/
-```
-
-- `core/` contains application-wide infrastructure.
-- `features/` contains functional application areas.
-- `models/` contains data models and TypeScript interfaces.
-- `shared/` contains reusable UI and application components.
 
 ---
 
@@ -257,374 +294,201 @@ frontend/src/app/
 
 ### Prerequisites
 
-The development environment requires:
+Python 3.12, Node 22 + npm, Angular CLI, Git, [[Ollama](https://ollama.com/)](https://ollama.com) and a Supabase project.
 
-- Python 3.x.
-- Node.js and npm.
-- Angular CLI.
-- Git.
-- A configured Supabase project.
-
-### Clone the Repository
+### 1. Models
 
 ```bash
-git clone <repository-url>
-cd trading_simulator
+ollama pull qwen2.5:7b
+ollama pull nomic-embed-text
 ```
 
-### Backend Setup
+### 2. Database
 
-Navigate to the backend:
+In the Supabase SQL editor run the files in `backend/migrations/` in order (`001_` to `004_`). `003_` enables `pgvector` and creates `documents` and `document_chunks`.
+
+### 3. Backend
 
 ```bash
 cd backend
-```
-
-Create the Python virtual environment:
-
-```bash
-python -m venv .venv
-```
-
-On Linux/macOS:
-
-```bash
-source .venv/bin/activate
-```
-
-On Windows:
-
-```powershell
-.venv\Scripts\activate
-```
-
-Install the dependencies:
-
-```bash
+python -m venv venv
+# Windows: .\venv\Scripts\Activate.ps1   ·   Linux/macOS: source venv/bin/activate
 pip install -r requirements.txt
-```
-
-Start the FastAPI development server:
-
-```bash
+cp ../.env.example .env        # fill in the values
 uvicorn app.main:app --reload
 ```
 
-### Frontend Setup
+API and Swagger: <http://localhost:8000/docs>
 
-Open another terminal and navigate to the frontend:
+### 4. Frontend
 
 ```bash
 cd frontend
-```
-
-Install the Node.js dependencies:
-
-```bash
-npm install
-```
-
-Start the Angular development server:
-
-```bash
+npm ci
 ng serve
 ```
 
-### Supabase Configuration
+App: <http://localhost:4200/> (development uses `http://localhost:8000` as the API).
 
-Before running the application, configure the required Supabase environment variables.
+### Everything with Docker Compose
 
-Do not commit credentials or `.env` files containing secrets to the repository.
+```bash
+cp .env.example backend/.env   # fill in the values
+docker compose up --build
+docker compose exec ollama ollama pull qwen2.5:7b
+docker compose exec ollama ollama pull nomic-embed-text
+```
 
 ---
 
 ## Environment Variables
 
-Environment variables should be stored outside the source code.
+Copy `.env.example` to `backend/.env`. **Never** commit the real `.env`.
 
-The backend uses Supabase configuration values such as:
+| Variable | Purpose |
+|---|---|
+| `SUPABASE_URL` | Supabase project URL |
+| `SUPABASE_KEY` | Public key (anon / publishable) |
+| `SUPABASE_SECRET_KEY` | Secret key (service role). Backend only |
+| `SUPABASE_DB_URL` | Direct Postgres connection (session pooler) used by the LangGraph checkpointer |
+| `OLLAMA_HOST` | Ollama URL. Local: `http://localhost:11434`. Production: the tunnel URL |
+| `CORS_ORIGINS` | Allowed origins, comma separated |
+| `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_BASE_URL` | Optional tracing. Leave empty to disable |
 
-| Variable | Location | Purpose |
-|---|---|---|
-| `SUPABASE_URL` | Backend | URL of the Supabase project |
-| `SUPABASE_ANON_KEY` | Backend or frontend, depending on the integration | Public Supabase key |
-| `SUPABASE_SERVICE_ROLE_KEY` | Backend only | Privileged Supabase key for server-side operations |
+The frontend has no environment variables: the API URL is in `frontend/src/environments/environment.ts` (production) and `environment.development.ts` (local).
 
-Example:
+### Security rules
 
-```env
-SUPABASE_URL=your_supabase_url
-SUPABASE_ANON_KEY=your_supabase_anon_key
-```
-
-If a service-role key is required by a server-side operation, it must remain exclusively on the backend:
-
-```env
-SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
-```
-
-### Security Rules
-
-- Never commit `.env` files containing real credentials.
-- Never expose `SUPABASE_SERVICE_ROLE_KEY` to Angular.
-- Never place privileged credentials in frontend source code.
-- Use an `.env.example` file containing placeholders when documenting required variables.
+- Never commit `.env` files with real credentials.
+- The service-role key (`SUPABASE_SECRET_KEY`) stays on the backend; it is never exposed to Angular.
+- Every endpoint except register and login requires a valid JWT.
 
 ---
 
 ## Data Model
 
-Supabase provides the PostgreSQL database used by the application.
-
-The data model is organized around users, simulation configuration, market data, simulations, decisions, trades, and signals.
-
-The conceptual relationships are:
-
 ```text
-User
- │
- ├── Simulation Configuration
- │       │
- │       └── Simulation
- │              ├── Decisions
- │              ├── Trades
- │              └── Signals
- │
- └── Simulation History
+User (Supabase Auth)
+ ├── backtest_configurations ── risk_configurations
+ │        └── simulations
+ │              ├── simulation_decisions    (BUY / SELL / HOLD, reason, executed, rejection reason)
+ │              ├── simulation_trades       (virtual trades, cash and shares after each one)
+ │              ├── simulation_signals      (indicators per day)
+ │              ├── simulation_equity_curve (portfolio value per day)
+ │              ├── simulation_insights     (agent highlights, US-26)
+ │              └── chat_messages + LangGraph checkpoints (chat memory, US-25)
+ ├── documents ── document_chunks (768-d embeddings, pgvector)
+ └── kb_messages (knowledge agent history)
+
+historical_data (S&P 500 OHLCV, shared)
+simulation_final_values (view: final value of each simulation, used by the history)
 ```
 
-### Main Data Concepts
+- **Configuration:** asset, period, initial capital, strategies; risk limits in a separate table.
+- **Simulation:** status (`RUNNING`, `FINISHED`, `STOPPED_BY_RISK`), start/end time and stop reason.
+- **Decisions** keep the context used to make them, so they can be explained later.
+- **Trades** are virtual; they never correspond to real broker orders.
 
-#### Users
+> The definitive schema lives in the Supabase project and in `backend/migrations/`; this section is a conceptual overview.
 
-Supabase Auth manages application authentication and user identities.
+---
 
-#### Simulation Configuration
+## Trading Strategies
 
-A simulation configuration represents the parameters selected before running a simulation.
+The simulator uses only the historical price of the S&P 500 to decide when to buy and sell — no news, company reports or economic data. Each strategy returns a direction (BUY / SELL / HOLD), a confidence score between −1 and +1 and its reasoning. With several strategies selected, the engine blends their scores and converts the result into a decision with a threshold, emitting BUY or SELL only when the score enters that zone (so it does not repeat a BUY it cannot execute).
 
-It can contain information such as:
+### Implemented
 
-- Asset.
-- Historical start date.
-- Historical end date.
-- Initial capital.
-- Strategy.
-- Risk parameters.
+| Strategy | Idea | Buys when | Sells when |
+|---|---|---|---|
+| **SMA crossover** (trend) | Compares a short and a long moving average of the closing price. | The short average rises above the long one. | The short average falls below the long one. |
+| **RSI** (exaggeration meter) | 0–100 meter of how fast the price rose or fell recently. | RSI is very low (oversold, e.g. below 30). | RSI is very high (overbought, e.g. above 70). |
+| **Bollinger Bands** | Bands around a moving average that widen with volatility. | The price touches the lower band. | The price touches the upper band. |
+| **Momentum** | How much the price changed over a recent window. | Momentum turns positive. | Momentum turns negative. |
 
-#### Market Data
+**Buy & hold** is not a selectable strategy: it is the **benchmark** every simulation is compared against (buy on the first day, hold to the end).
 
-Historical market data contains the price information used by the backtesting process.
+### Risk management (not a strategy)
 
-For market data, the standard OHLCV fields are relevant:
+The risk manager evaluates every decision before it becomes a trade: **stop-loss** (close a position that loses the chosen percentage), **maximum position size** (largest share of capital per trade) and **maximum drawdown** (stop the whole simulation when the loss from the peak reaches the limit). Every rejection is recorded with the rule that triggered it.
 
-- Open.
-- High.
-- Low.
-- Close.
-- Volume.
+Other strategies analysed during the project (MACD, Donchian channel breakout, OBV, moving averages + volume, periodic contributions/DCA, ATR-based position sizing) are listed under [[Future Work](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#future-work)](#future-work).
 
-#### Simulations
+---
 
-A simulation represents an execution of a configured backtest.
+## Quality and Evaluation
 
-A simulation can maintain information such as:
+- **Automated tests (pytest)** for the engine, the API modules and every agent; agents are tested with a scripted fake model, so tests never call Ollama or Supabase.
+- **Router accuracy** of the chat supervisor: 95% (21/22) on the test set.
+- **Hallucination evaluation** of the knowledge agent (20 questions, thresholds not tuned to the results): 19/20 correct behaviour, **0/10 answers given when it should have refused**, 1/10 false refusal. Details: [`[docs/evaluation/hallucination_results.md](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/evaluation/hallucination_results.md)`](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/evaluation/hallucination_results.md).
+- **Endpoint audit:** only register and login are public; protected endpoints return 401 without a token.
 
-- Configuration reference.
-- Execution status.
-- Start/end information.
-- Simulated portfolio state.
-- Results.
+---
 
-#### Decisions
+## Known Limitations
 
-A decision represents a simulated action taken by the strategy, such as:
+- The local model must be running on the team machine; if it is off, the agents answer with a clear "unavailable" message (the rest of the app keeps working).
+- A 7B model is slower and makes more mistakes than large hosted models; the verification steps contain those mistakes.
+- The Cloudflare tunnel is public while it is open.
+- Render's free plan sleeps when idle; the first request can take about a minute.
+- The knowledge agent's single similarity threshold misses some borderline questions (e.g. *walk-forward testing*); Spanish questions score slightly lower against English documents (query rewriting partly compensates).
+- `get_market_regime` is a placeholder until market regime detection is built.
 
-- `BUY`
-- `SELL`
-- `HOLD`
+---
 
-A decision should preserve the relevant context used to make it whenever that information is required for later analysis or explanation.
+## Future Work
 
-#### Trades
-
-Trades represent virtual operations generated by the simulation. They do not correspond to real broker orders.
-
-#### Signals
-
-Signals represent technical or strategy-related conditions detected during the processing of market data.
-
-> The conceptual model described here is documentation-level information. The definitive database schema should remain in the Supabase database migrations and configuration rather than being manually duplicated throughout the wiki.
-
-## Investment Strategies
-
-Context: The simulator uses only historical price information from the S&P 500 (an index that represents 500 large U.S. companies) to decide when to buy and when to sell. It does not use news, company reports, or economic data — only how the price has behaved over time.
-
-1. **Trend-following Strategies:** These strategies start from the idea that "if the price has been rising, it will probably keep rising a bit longer."
--**Moving average crossover:** Imagine calculating the average price of the S&P 500 over the last few days, and also the average over a longer period. When the 'recent' average rises above the 'long-term' average, it's a sign the price is rising strongly, and that's when you buy. When the opposite happens, you sell. It's like comparing the recent pace against the usual pace.
-* When does it buy and when does it sell?: Buy when the short average (a few days) rises above the long average (many days). Sell when the short average falls back below the long one.
-* What can be adjusted?: How many days to use for the 'short' average and how many for the 'long' one (for example, 50 days and 200 days).
-* Data it needs: Only the closing price of each day.
-
--**MACD:** This is a more elaborate version of the crossover idea above. Instead of comparing two averages directly, it compares how far apart they are and whether that gap is growing or shrinking. It helps spot trend changes a bit earlier.
-* When does it buy and when does it sell?: Buy when one line (MACD) crosses above another line (the 'signal' line); sell when it crosses below.
-* What can be adjusted?: The speed of the two averages being compared, and the speed of the signal line.
-* Data it needs: Only the closing price of each day.
-
--**Channel breakout (Donchian):** A 'hallway' is drawn between the highest and lowest price of the last several days. If the price breaks out above the hallway, it's a sign something new is happening and it may keep rising, so you buy. If it breaks out below, you sell.
-* When does it buy and when does it sell?: Buy when the price rises above the highest point of the last several days; sell when it falls below the lowest point of the last several days.
-* What can be adjusted?: How many days back to look when drawing the 'hallway' (for example, 20 days).
-* Data it needs: The highest and lowest price of each day.
-
-2. **Strategies that spot exaggerations:** These strategies start from the opposite idea: 'if the price rose or fell too fast, it will probably correct itself.'
-
--**RSI (exaggeration meter):** RSI is like a thermometer that goes from 0 to 100 and measures whether the price rose or fell 'too fast' over the last few days. If it rose too fast, it will likely cool off soon (sell). If it fell too fast, it will likely bounce back (buy).
-* When does it buy and when does it sell?: Buy when the thermometer reads very low (for example, below 30); sell when it reads very high (for example, above 70).
-* What can be adjusted?: How many days to use to calculate the thermometer, and which numbers count as 'very low' and 'very high'.
-* Data it needs: Only the closing price of each day.
-
--**Bollinger Bands:** An average price line is drawn, and above and below it two 'bands' are traced that widen or narrow depending on how much the market is moving. If the price touches the lower band, it's probably 'too cheap' for the moment and may bounce back. If it touches the upper band, it may be 'too expensive' and drop.
-* When does it buy and when does it sell?: Buy when the price touches the lower band; sell when it touches the upper band.
-* What can be adjusted?: How many days to use for the average line, and how wide to make the bands.
-* Data it needs: Only the closing price of each day.
-
-3. **Managing risk (not a buy/sell strategy):**
-
--**ATR (market jumpiness meter):** ATR doesn't tell you when to buy or sell. It measures how 'jumpy' or volatile the market is at a given moment: whether the price is swinging a lot from one day to the next, or staying calm. This information is used to decide how large an investment should be and at what point it makes sense to exit so you don't lose too much if the price moves the wrong way.
-* When does it buy and when does it sell?: It gives no buy or sell signals. It's used to calculate how far from the purchase price to set the loss limit ('stop-loss'), and how much money is reasonable to risk on each trade.
-* What can be adjusted?: How many days to look at to measure jumpiness, and how many times that value is used to set the loss limit.
-* Data it needs: The highest, lowest, and closing price of each day.
-
-4. **Strategies that use trading volume:** These strategies look not only at price, but at how many people are buying or selling each day.
-
--**OBV (volume tracking):** Volume is the amount of buying and selling activity that happened in a day. OBV keeps adding or subtracting that volume depending on whether the price went up or down that day. The idea is that if a lot of people are buying (high volume) while the price rises, the rise is 'real' and more trustworthy.
-* When does it buy and when does it sell?: If the price and OBV rise together, the uptrend is considered more reliable. If the price rises but OBV doesn't follow, it can be a warning sign that the rise is weak.
-* Data it needs: Closing price and trading volume for each day.
-
--**Moving averages + volume combined:** This takes the 'moving average crossover' strategy explained earlier, but only acts on it if there was also a lot of trading volume that day. The idea is to avoid 'false alarms': if the crossover happens but almost no one is trading that day, it's less trustworthy.
-* When does it buy and when does it sell?: Follow the moving average crossover signal only if that day's volume is higher than its recent average.
-* What can be adjusted?: The same ones from the moving average crossover, plus how many days to use for the volume average.
-* Data it needs: Closing price and trading volume for each day.
-
-5.** Passive strategies (no guessing involved):**
-
--**Buy and Hold:** You buy once at the beginning and do nothing else for the rest of the period. It's not about 'guessing' when to buy or sell; it serves as a comparison point to see whether the other strategies actually perform better than simply doing nothing.
-* When does it buy and when does it sell?: Buy once at the start; there are no sell signals.
-* Data it needs: Only the closing price of each day.
-
--**Periodic contributions (DCA):** Instead of buying everything at once, you buy a small amount every so often (for example, every month), regardless of whether the price is high or low that day. Over time, this averages out the purchase price and removes the pressure of trying to 'guess' the perfect moment.
-* When does it buy and when does it sell?: Buy the same amount of money at fixed regular intervals, with no price condition.
-* Data it needs: Only the closing price of each day.
-
-
-
-
-
+- **Market regime detection (US-23):** classify each period (trending, range-bound, high volatility) with a walk-forward ML model, without look-ahead bias, and give the label to the agents.
+- **Regime-weighted ensemble (US-24):** combine strategies with a documented weight table per regime, and calibrate the engine's score threshold with data.
+- **Full traceability in the UI (US-31):** show, from the explanation modal and the chat, which tools the agent called and the values they returned.
+- **Custom strategies (US-21):** let students create and save their own rules.
+- **More strategies:** MACD, Donchian channel breakout, OBV, moving averages + volume, DCA, ATR-based position sizing.
+- **Production model hosting:** move the model off the team machine (GPU host or a hosted API); only the model layer changes, the graphs and tools stay the same.
+- **More assets** beyond the S&P 500.
 
 ---
 
 ## Development Conventions
 
-### Code Organization
-
-Organize code according to its responsibility and domain.
-
-For the backend:
-
-```text
-app/
-├── core/
-├── modules/
-└── services_market_data/
-```
-
-For the frontend:
-
-```text
-src/app/
-├── core/
-├── features/
-├── models/
-└── shared/
-```
-
-Avoid placing unrelated business logic in `main.py`, shared components, or API endpoints.
-
-### Backend
-
-FastAPI endpoints should focus on handling HTTP requests and responses.
-
-Domain-specific business logic should remain in the appropriate backend module or service rather than being duplicated across multiple endpoints.
-
-### Frontend
-
-Angular components should focus on presentation and user interaction.
-
-Reusable functionality should be extracted into the appropriate `core` or `shared` area.
-
-Feature-specific functionality should remain under `features`.
-
-### Error Handling
-
-Backend API errors should use consistent response structures so that the Angular frontend can display meaningful validation and application errors.
-
-Frontend forms should validate user input before sending requests whenever the validation can be performed locally.
+- **Backend:** routes handle HTTP only; business logic lives in the module's service or in `services/`; agents live in `agents/<name>/` with an injectable model so they can be tested. Errors use clear `detail` messages and proper status codes (404 not found / not owned, 409 conflict, 503 service unavailable).
+- **Agents:** the code computes and the model writes; numbers and dates written by the model are verified; nothing is run or saved without the student's confirmation; every tool checks ownership.
+- **Frontend:** components handle presentation; HTTP services live in `core/api`; reusable pieces in `shared`; features under `features/`. Forms validate before sending.
+- **Tests** mirror the source tree under `backend/tests/`.
 
 ---
 
 ## Git and Branching Workflow
 
-The project uses feature branches associated with development work.
-
-Recommended branch naming convention:
-
-```text
-feature/short-description
-```
-
-When a branch is directly associated with a backlog item, the user-story identifier can be included:
-
-```text
-feature/US-XX-short-description
-```
-
-### Typical Workflow
-
-Start from the current `main` branch:
-
 ```bash
 git checkout main
 git pull origin main
-```
-
-Create a feature branch:
-
-```bash
-git checkout -b feature/short-description
-```
-
-Commit changes using clear messages:
-
-```bash
+git checkout -b feature/us-XX-short-description
 git add .
-git commit -m "Describe the change"
+git commit -m "feat(US-XX): describe the change"
+git push -u origin feature/us-XX-short-description
 ```
 
-Push the branch:
+Then open a Pull Request to `main`.
 
-```bash
-git push -u origin feature/short-description
-```
+- Never commit directly to `main`; keep it deployable.
+- One focused branch per user story (`feature/`, `fix/`, `docs/`).
+- Clear, descriptive commit messages in English.
+- Database changes go as a numbered file in `backend/migrations/` and are mentioned in the PR.
 
-Create a Pull Request and review the changes before merging.
+---
 
-### Branch Rules
+## Definition of Done
 
-- Avoid committing directly to `main`.
-- Keep feature branches focused.
-- Keep commits understandable and related to the change being implemented.
-- Keep the `main` branch in a deployable state.
-- Prefer squash merging when the team wants a clean and traceable history.
+A user story is Done when:
+
+- **Functionality:** all acceptance criteria are implemented and verified end-to-end against the real backend; edge cases and invalid inputs are handled explicitly.
+- **Code quality:** follows the project conventions; no duplicated logic; no commented-out code, debug prints or temporary scaffolding.
+- **Testing:** automated tests added where applicable and passing; the feature was tested manually in the running application.
+- **Backend contract:** new or changed endpoints are documented and match what the frontend consumes; validation and errors follow the project conventions.
+- **Frontend:** follows the design system; forms give inline validation feedback; usable on desktop and mobile; user-facing text in English.
+- **Agents:** grounded in tool data, verified, ownership-checked, and degrade gracefully when the model is unavailable.
+- **Version control:** committed with clear messages and merged through a reviewed Pull Request.
+- **Security & data:** no secrets in the repository; protected endpoints require authentication.
 
 ---
 
@@ -632,98 +496,49 @@ Create a Pull Request and review the changes before merging.
 
 | Term | Meaning |
 |---|---|
-| **Backtest** | A simulation of a trading strategy using historical market data without real-money trading. |
-| **Asset** | The market instrument or dataset used by the simulation. |
-| **Historical Period** | The start and end dates that define the historical data processed by a simulation. |
-| **Simulation** | The virtual execution of a trading strategy over historical data. |
-| **Portfolio** | The virtual environment in which simulated capital and positions are maintained. |
-| **Drawdown** | The decline in portfolio value from a previous peak to a subsequent low. |
-| **Stop-loss** | A risk-control rule that limits the loss of a position. |
-| **Position Size** | The amount of capital allocated to a simulated position. |
-| **Risk Manager** | The component that evaluates simulated decisions against configured risk constraints. |
-| **BUY** | A simulated instruction to purchase the selected asset. |
-| **SELL** | A simulated instruction to sell the selected asset or reduce a position. |
-| **HOLD** | A simulated decision to maintain the current position without buying or selling. |
-| **Sharpe Ratio** | A performance metric used to evaluate return relative to volatility. |
-| **Win Rate** | The percentage of completed trades that result in a profit. |
-| **Profit Factor** | The ratio between total gross profit and total gross loss. |
-| **Buy & Hold** | A reference strategy that buys the asset and keeps the position throughout the selected period. |
-| **Equity Curve** | A time series representing the value of the simulated portfolio during a simulation. |
-| **OHLCV** | Open, High, Low, Close, and Volume — a standard representation of market data. |
-| **Technical Indicator** | A calculated value derived from market data and used to analyze price behavior. |
-| **Signal** | A condition generated from market data, indicators, or strategy rules that can contribute to a trading decision. |
-| **Benchmark** | A reference strategy or performance baseline used for comparison. |
+| **Backtest** | A simulation of a trading strategy on historical market data, without real money. |
+| **Asset** | The market instrument used by the simulation (the S&P 500 in the MVP). |
+| **Historical Period** | The start and end dates of the data processed by a simulation. |
+| **Simulation** | The virtual execution of one or more strategies over historical data. |
+| **Portfolio** | The virtual capital and positions of a simulation. |
+| **Drawdown** | The decline in portfolio value from a previous peak to a later low. |
+| **Stop-loss** | A rule that closes a position when it loses a chosen percentage. |
+| **Position Size** | The share of capital allocated to a position. |
+| **Risk Manager** | The component that checks every decision against the risk limits. |
+| **BUY / SELL / HOLD** | Simulated decisions to buy, sell, or keep the current position. |
+| **Sharpe Ratio** | Return relative to volatility (annualized, risk-free rate 0). |
+| **Win Rate** | Share of completed trades that made a profit. |
+| **Profit Factor** | Gross profit divided by gross loss. |
+| **Buy & Hold** | Benchmark: buy on the first day and hold until the end. |
+| **Equity Curve** | Value of the simulated portfolio over time. |
+| **OHLCV** | Open, High, Low, Close and Volume. |
+| **Technical Indicator** | A value calculated from market data (SMA, RSI, Bollinger Bands, Momentum). |
+| **Signal** | A condition from indicators or strategy rules that contributes to a decision. |
+| **Agent** | A LangGraph graph that combines a language model with tools and rules to complete a task. |
+| **Tool** | A function an agent calls to read data (e.g. `get_decision`); it only reads the student's own data. |
+| **RAG** | Retrieval-augmented generation: answering from retrieved documents instead of the model's memory. |
+| **Human-in-the-loop** | The student confirms before an agent's proposal is run or saved. |
+| **Highlight** | A notable point of a finished run, surfaced automatically by the insights agent. |
+| **What-if** | Re-running a simulation as a copy with one changed risk limit, then comparing it with the original. |
 
 ---
 
-# Sprint Goals
-## Sprint 1 Goal
-Produce the initial product backlog for Market Navigator AI, breaking the course project down into epics and user stories with acceptance criteria, priorities and estimates to guide the following sprints.
+## Links and Required Material
 
-## Sprint 2 Goal (US-01, US-02, US-03)
-Enable students to create an account, sign in securely, and configure the asset and historical period for their first simulation — establishing the authentication foundation and the entry point of the simulation workflow.
+| Material | Where |
+|---|---|
+| Repository | <https://github.com/CardozoEIA/trading_simulator> |
+| Project documentation (this wiki) | <https://github.com/CardozoEIA/trading_simulator/wiki> |
+| Technical documentation in the repo | [[README](https://github.com/CardozoEIA/trading_simulator#readme)](https://github.com/CardozoEIA/trading_simulator#readme) · [[Architecture](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/architecture.md)](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/architecture.md) · [[Agents](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/agents.md)](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/agents.md) · [[Tracing](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/tracing.md)](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/tracing.md) |
+| Product backlog | GitHub Projects: _[link to the project board]_ (epics, user stories, priorities, estimates and sprints) |
+| Live application | <https://tradingsimulator-delta.vercel.app/> |
+| API and Swagger | <https://trading-simulator-papr.onrender.com/docs> (the first request may take ~1 minute while Render wakes up) |
+| Technical report | [`[docs/informe-tecnico.pdf](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/informe-tecnico.pdf)`](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/informe-tecnico.pdf) |
+| Presentation | [`[docs/presentacion.pdf](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/presentacion.pdf)`](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/presentacion.pdf) |
+| Hallucination evaluation | [`[docs/evaluation/hallucination_results.md](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/evaluation/hallucination_results.md)`](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/evaluation/hallucination_results.md) |
+| Screenshots | [`[docs/screenshots/](https://github.com/CardozoEIA/trading_simulator/tree/main/docs/screenshots)`](https://github.com/CardozoEIA/trading_simulator/tree/main/docs/screenshots) |
+| Knowledge base sample document | [`[docs/knowledge/trading-glossary.md](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/knowledge/trading-glossary.md)`](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/knowledge/trading-glossary.md) — upload it in **Knowledge** to try the agent |
+| Supabase project | Access by invitation: ask a team member to add your account |
+| Agent demo | The agents need the team machine with Ollama running and the tunnel open; ask the team before testing the live app |
 
-## Sprint 3 Goal (US-04, US-05, US-06, US-07)
-Enable students to fully configure a simulation — capital, strategy, and risk limits — review it in a single confirmation step, and launch it while tracking its execution status in real time.
-
-## Sprint 4 Goal (US-08, US-09, US-10, US-11, US-12)
-Enable the platform to process historical market data, run a trading strategy deterministically against it, convert its decisions into simulated trades while enforcing the configured risk limits, and make every decision and trade fully traceable for later review.
-
-## Sprint 5 Goal (US-13, US-14, US-19, US-20)
-Enable the simulation engine to enforce risk limits end-to-end, surface a first results view on top of the executed simulation, and lay the technical-signal groundwork the AI agent needs, while beginning work on the agent itself.
-
-## Sprint 6 Goal (US-15, US-16, US-17, US-18, US-22, US-25, US-26)
-Turn the results of a simulation into a complete, explorable analysis: show how the capital evolved, standard performance metrics and a buy & hold benchmark, let students revisit any past simulation, and evolve the AI agent from one-shot explanations into a conversational, persistent and proactive assistant that highlights what matters in each run.
-
-## Sprint 7 Goal (US-27, US-28, US-29, US-30, US-31, US-32, US-33, US-34, US-35, US-36)
-Make the AI agent a trustworthy tutor that can also act on the student's behalf: ground its conceptual answers in a curated knowledge base, show exactly which data backs every explanation, compare the student's own simulations, produce a shareable report of a run, and let the student explore what-if scenarios or set up a new simulation in natural language, always confirming before anything runs.
-
-# Definition of Done
-
-A user story is considered Done when all of the following conditions are met:
-
-## Functionality
-
-All acceptance criteria defined for the story are implemented and verified.
-The feature works end-to-end against the real backend (no mocked data left in the final implementation).
-Edge cases and invalid inputs are handled explicitly, not left to fail silently.
-
-## Code quality
-
-Code follows the existing project conventions (naming, folder structure, error handling patterns already established).
-No duplicated logic where a shared service/utility already exists for that purpose.
-No commented-out code, debug print/console.log statements, or temporary test scaffolding left in the final commit.
-
-## Testing
-
-The feature has been manually tested by the developer in the running application before marking the story as done.
-
-## Backend contract
-
-Any new or modified API endpoint is documented (request/response shape) and matches what the frontend actually consumes.
-Input validation and error responses follow the project's existing conventions (clear detail messages, appropriate HTTP status codes).
-
-## Frontend
-
-The UI follows the project's established design system (colors, typography, spacing) rather than default browser styling.
-Forms provide inline validation feedback and disable/guard against invalid submissions.
-The screen is usable on both desktop and mobile widths.
-User-facing text is in English, per course requirements.
-
-## Version control
-
-Work is committed with clear, descriptive commit messages 
-## Security & data
-
-No secrets, credentials, or API keys are committed to the repository.
-Protected routes/endpoints require authentication where applicable.
-
-## Related Resources
-
-- **GitHub Projects:** Source of truth for the product backlog, user stories, epics, priorities, estimates, and sprint planning.
-- **Repository:** Source code for the Angular frontend and FastAPI backend.
-- **Supabase:** Database and authentication infrastructure used by the application.
-
-> This wiki should document stable technical and conceptual information rather than duplicate the backlog. When the repository architecture or development conventions change, update this document accordingly.
-
-
+> This wiki documents stable technical and conceptual information. The backlog itself lives in GitHub Projects. When the architecture or conventions change, update this page.
