@@ -440,7 +440,6 @@ Other strategies analysed during the project (MACD, Donchian channel breakout, O
 
 - **Market regime detection (US-23):** classify each period (trending, range-bound, high volatility) with a walk-forward ML model, without look-ahead bias, and give the label to the agents.
 - **Regime-weighted ensemble (US-24):** combine strategies with a documented weight table per regime, and calibrate the engine's score threshold with data.
-- **Full traceability in the UI (US-31):** show, from the explanation modal and the chat, which tools the agent called and the values they returned.
 - **Custom strategies (US-21):** let students create and save their own rules.
 - **More strategies:** MACD, Donchian channel breakout, OBV, moving averages + volume, DCA, ATR-based position sizing.
 - **Production model hosting:** move the model off the team machine (GPU host or a hosted API); only the model layer changes, the graphs and tools stay the same.
@@ -530,7 +529,7 @@ A user story is Done when:
 | Repository | <https://github.com/CardozoEIA/trading_simulator> |
 | Project documentation (this wiki) | <https://github.com/CardozoEIA/trading_simulator/wiki> |
 | Technical documentation in the repo | [[README](https://github.com/CardozoEIA/trading_simulator#readme)](https://github.com/CardozoEIA/trading_simulator#readme) · [[Architecture](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/architecture.md)](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/architecture.md) · [[Agents](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/agents.md)](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/agents.md) · [[Tracing](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/tracing.md)](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/tracing.md) |
-| Product backlog | GitHub Projects: _[link to the project board]_ (epics, user stories, priorities, estimates and sprints) |
+| Product backlog | GitHub Projects: <https://github.com/users/CardozoEIA/projects/1/views/2> (epics, user stories, priorities, estimates and sprints) |
 | Live application | <https://tradingsimulator-delta.vercel.app/> |
 | API and Swagger | <https://trading-simulator-papr.onrender.com/docs> (the first request may take ~1 minute while Render wakes up) |
 | Technical report | [`[docs/informe-tecnico.pdf](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/informe-tecnico.pdf)`](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/informe-tecnico.pdf) |
