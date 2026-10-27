@@ -116,7 +116,7 @@ Deliver a fully working end-to-end trading simulation platform — from configur
 | US-28 | As a student, I want to ask the agent to re-evaluate a simulation with a changed parameter so that I can explore alternatives conversationally | Done |
 | US-29 | As a student, I want to set up a simulation by describing it in natural language so that I can configure it without filling every field by hand | Done |
 | US-30 | As a student, I want to ask the agent questions about my knowledge base, answered only from the documents it contains, so that I get grounded answers and never invented ones | Done |
-| US-31 | As a student, I want to see which data the agent used for each explanation so that I can trust it is not inventing anything | Partially done — RAG answers show their sources, every agent output goes through a verification node, and every agent run can be traced with Langfuse; a per-explanation trace view inside the UI is future work |
+| US-31 | As a student, I want to see which data the agent used for each explanation so that I can trust it is not inventing anything | Done |
 | US-32 | As a student, I want the agent to generate a shareable summary report of a simulation so that I can review or submit it | Done |
 | US-33 | As a student, I want to upload documents (PDF, DOCX, TXT, Markdown, CSV) so that the agent can answer questions about my own material | Done |
 | US-34 | As a student, I want to see and delete my uploaded documents so that I control what the agent knows | Done |
