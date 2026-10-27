@@ -8,7 +8,7 @@
 Team | Team 6 — Market Navigator AI
 Members | Santiago Cardozo · Lucas Henao · Luciano Jaramillo
 Institution | Universidad EIA — Systems Engineering, 7th semester
-Live app | Frontend: https://tradingsimulator-delta.vercel.app · API: https://trading-simulator-papr.onrender.com (Swagger)
+Live app | Frontend: https://tradingsimulator-delta.vercel.app/ · API: https://trading-simulator-papr.onrender.com/ (Swagger)
 Repository | https://github.com/CardozoEIA/trading_simulator
 Product backlog | GitHub Projects: https://github.com/users/CardozoEIA/projects/1/views/2
 
@@ -23,36 +23,36 @@ Market Navigator AI is an educational web platform where students backtest tradi
 
 | | |
 |---|---|
-| **Team** | _Team [number]_ — Market Navigator AI |
+| **Team** | Team 6 — Market Navigator AI |
 | **Members** | Santiago Cardozo · Lucas Henao · Luciano Jaramillo |
 | **Institution** | Universidad EIA — Systems Engineering, 7th semester |
 | **Live app** | Frontend: <https://tradingsimulator-delta.vercel.app/> · API: <https://trading-simulator-papr.onrender.com/> ([[Swagger](https://trading-simulator-papr.onrender.com/docs)](https://trading-simulator-papr.onrender.com/docs)) |
 | **Repository** | <https://github.com/CardozoEIA/trading_simulator> |
-| **Product backlog** | GitHub Projects: _[link to the project board]_ |
+| **Product backlog** | GitHub Projects: <https://github.com/users/CardozoEIA/projects/1/views/2> |
 
 ## Table of Contents
 
-- [[Problem](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#problem)](#problem)
-- [[Product Vision](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#product-vision)](#product-vision)
-- [[Product Goal](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#product-goal)](#product-goal)
-- [[Sprint Goals](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#sprint-goals)](#sprint-goals)
-- [[Last Sprint (Sprint 7)](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#last-sprint-sprint-7)](#last-sprint-sprint-7)
-- [[Architecture](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#architecture)](#architecture)
-- [[How the Agents Work](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#how-the-agents-work)](#how-the-agents-work)
-- [[Technology Stack](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#technology-stack)](#technology-stack)
-- [[Repository Structure](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#repository-structure)](#repository-structure)
-- [[Local Setup](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#local-setup)](#local-setup)
-- [[Environment Variables](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#environment-variables)](#environment-variables)
-- [[Data Model](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#data-model)](#data-model)
-- [[Trading Strategies](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#trading-strategies)](#trading-strategies)
-- [[Quality and Evaluation](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#quality-and-evaluation)](#quality-and-evaluation)
-- [[Known Limitations](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#known-limitations)](#known-limitations)
-- [[Future Work](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#future-work)](#future-work)
-- [[Development Conventions](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#development-conventions)](#development-conventions)
-- [[Git and Branching Workflow](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#git-and-branching-workflow)](#git-and-branching-workflow)
-- [[Definition of Done](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#definition-of-done)](#definition-of-done)
-- [[Domain Glossary](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#domain-glossary)](#domain-glossary)
-- [[Links and Required Material](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#links-and-required-material)](#links-and-required-material)
+- [[Problem](https://claude.ai/chat/a1a07acd-a975-4a7a-ab7b-e49cedc21909#problem)](#problem)
+- [[Product Vision](https://claude.ai/chat/a1a07acd-a975-4a7a-ab7b-e49cedc21909#product-vision)](#product-vision)
+- [[Product Goal](https://claude.ai/chat/a1a07acd-a975-4a7a-ab7b-e49cedc21909#product-goal)](#product-goal)
+- [[Sprint Goals](https://claude.ai/chat/a1a07acd-a975-4a7a-ab7b-e49cedc21909#sprint-goals)](#sprint-goals)
+- [[Last Sprint (Sprint 7)](https://claude.ai/chat/a1a07acd-a975-4a7a-ab7b-e49cedc21909#last-sprint-sprint-7)](#last-sprint-sprint-7)
+- [[Architecture](https://claude.ai/chat/a1a07acd-a975-4a7a-ab7b-e49cedc21909#architecture)](#architecture)
+- [[How the Agents Work](https://claude.ai/chat/a1a07acd-a975-4a7a-ab7b-e49cedc21909#how-the-agents-work)](#how-the-agents-work)
+- [[Technology Stack](https://claude.ai/chat/a1a07acd-a975-4a7a-ab7b-e49cedc21909#technology-stack)](#technology-stack)
+- [[Repository Structure](https://claude.ai/chat/a1a07acd-a975-4a7a-ab7b-e49cedc21909#repository-structure)](#repository-structure)
+- [[Local Setup](https://claude.ai/chat/a1a07acd-a975-4a7a-ab7b-e49cedc21909#local-setup)](#local-setup)
+- [[Environment Variables](https://claude.ai/chat/a1a07acd-a975-4a7a-ab7b-e49cedc21909#environment-variables)](#environment-variables)
+- [[Data Model](https://claude.ai/chat/a1a07acd-a975-4a7a-ab7b-e49cedc21909#data-model)](#data-model)
+- [[Trading Strategies](https://claude.ai/chat/a1a07acd-a975-4a7a-ab7b-e49cedc21909#trading-strategies)](#trading-strategies)
+- [[Quality and Evaluation](https://claude.ai/chat/a1a07acd-a975-4a7a-ab7b-e49cedc21909#quality-and-evaluation)](#quality-and-evaluation)
+- [[Known Limitations](https://claude.ai/chat/a1a07acd-a975-4a7a-ab7b-e49cedc21909#known-limitations)](#known-limitations)
+- [[Future Work](https://claude.ai/chat/a1a07acd-a975-4a7a-ab7b-e49cedc21909#future-work)](#future-work)
+- [[Development Conventions](https://claude.ai/chat/a1a07acd-a975-4a7a-ab7b-e49cedc21909#development-conventions)](#development-conventions)
+- [[Git and Branching Workflow](https://claude.ai/chat/a1a07acd-a975-4a7a-ab7b-e49cedc21909#git-and-branching-workflow)](#git-and-branching-workflow)
+- [[Definition of Done](https://claude.ai/chat/a1a07acd-a975-4a7a-ab7b-e49cedc21909#definition-of-done)](#definition-of-done)
+- [[Domain Glossary](https://claude.ai/chat/a1a07acd-a975-4a7a-ab7b-e49cedc21909#domain-glossary)](#domain-glossary)
+- [[Links and Required Material](https://claude.ai/chat/a1a07acd-a975-4a7a-ab7b-e49cedc21909#links-and-required-material)](#links-and-required-material)
 
 ---
 
@@ -104,7 +104,7 @@ Deliver a fully working end-to-end trading simulation platform — from configur
 | 4 | Enable the platform to process historical market data, run a trading strategy deterministically against it, convert its decisions into simulated trades while enforcing the configured risk limits, and make every decision and trade fully traceable for later review. | US-08, US-09, US-10, US-11, US-12 |
 | 5 | Enable the simulation engine to enforce risk limits end-to-end, surface a first results view on top of the executed simulation, and lay the technical-signal groundwork the AI agent needs, while beginning work on the agent itself. | US-13, US-14, US-19, US-20 |
 | 6 | Turn the results of a simulation into a complete, explorable analysis: show how the capital evolved, standard performance metrics and a buy & hold benchmark, let students revisit any past simulation, and evolve the AI agent from one-shot explanations into a conversational, persistent and proactive assistant that highlights what matters in each run. | US-15, US-16, US-17, US-18, US-22, US-25, US-26 |
-| 7 | Make the AI agent a trustworthy tutor that can also act on the student's behalf: ground its answers in a knowledge base built from the student's own documents, show the sources behind its answers, compare the student's own simulations, produce a shareable report of a run, and let the student explore what-if scenarios or set up a new simulation in natural language, always confirming before anything runs — and deliver the whole platform containerized and deployed to the cloud. | US-27 to US-36 |
+| 7 | Make the AI agent a trustworthy tutor that can also act on the student's behalf: ground its answers in a knowledge base built from the student's own documents, show the sources behind its answers, compare the student's own simulations, produce a shareable report of a run, and let the student explore what-if scenarios or set up a new simulation in natural language, always confirming before anything runs — and deliver the whole platform containerized and deployed to the cloud. | US-21, US-23, US-24, US-27 to US-36 |
 
 ---
 
@@ -112,6 +112,9 @@ Deliver a fully working end-to-end trading simulation platform — from configur
 
 | ID | User story | Status |
 |---|---|---|
+| US-21 | As a student, I want to create and save my own strategies from a base strategy and validated parameters so that I can test my own ideas | Done |
+| US-23 | As a student, I want each day labelled with its market regime (trending, range-bound, high volatility) so that I can see the context of every decision | Done |
+| US-24 | As a student, I want several strategies blended with weights that depend on the market regime so that I can see how each one contributed to a decision | Done |
 | US-27 | As a student, I want to ask the agent to compare two of my past simulations so that I can understand which configuration performed better and why | Done |
 | US-28 | As a student, I want to ask the agent to re-evaluate a simulation with a changed parameter so that I can explore alternatives conversationally | Done |
 | US-29 | As a student, I want to set up a simulation by describing it in natural language so that I can configure it without filling every field by hand | Done |
@@ -123,7 +126,7 @@ Deliver a fully working end-to-end trading simulation platform — from configur
 | US-35 | As a team, we want the backend and the frontend containerized and deployed to the cloud so that anyone can use the application through public URLs | Done |
 | US-36 | As a team, we want the repository and the delivery material complete so that the work can be evaluated | Done |
 
-Also delivered in this sprint, outside the stories: deleting one or several simulations from the history, a reorganized results page, an on-topic guard for every agent (questions unrelated to trading or the student's simulations get a fixed reply), optional Langfuse tracing, and the agent and architecture diagrams generated from the code.
+Also delivered in this sprint, outside the stories: deleting one or several simulations from the history, a reorganized results page, an on-topic guard for every agent (questions unrelated to trading or the student's simulations get a fixed reply), optional Langfuse tracing, the agent and architecture diagrams generated from the code, and a self-verification step with a stored trace for every explanation (US-31).
 
 ---
 
@@ -147,9 +150,9 @@ flowchart LR
 - **Frontend — Angular 20 on Vercel.** User interface only: authentication, simulation setup, risk configuration, status and results (equity chart with lightweight-charts, metrics, benchmark, highlights), history and comparison, agent chat with streaming, reports, and the knowledge base. It talks to the backend through REST with a JWT and never accesses the database directly.
 - **Backend — FastAPI (Python) in Docker on Render.** Three parts:
   - **API modules** (`app/modules/`): one package per feature, `routes → service`. Every protected route requires a valid JWT and every query is scoped to the authenticated user.
-  - **Simulation engine** (`app/services/`): historical data, indicators, strategies with a threshold engine, risk manager, virtual portfolio, equity curve and buy & hold benchmark. Deterministic and reproducible.
-  - **AI agents** (`app/agents/`): 8 LangGraph graphs (see [[How the Agents Work](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#how-the-agents-work)](#how-the-agents-work)).
-- **Data — Supabase.** Supabase Auth for accounts and JWT; PostgreSQL for configurations, simulations, decisions, trades, signals, equity curves, insights and the agents' memory; **pgvector** for the document embeddings used by the knowledge agent. Row-level security isolates each user's data.
+  - **Simulation engine** (`app/services/`): historical data, indicators, strategies (built-in and custom) with a threshold engine, a walk-forward market regime classifier, a regime-weighted ensemble, risk manager, virtual portfolio, equity curve and buy & hold benchmark. Deterministic and reproducible.
+  - **AI agents** (`app/agents/`): 8 LangGraph graphs (see [[How the Agents Work](https://claude.ai/chat/a1a07acd-a975-4a7a-ab7b-e49cedc21909#how-the-agents-work)](#how-the-agents-work)).
+- **Data — Supabase.** Supabase Auth for accounts and JWT; PostgreSQL for configurations, simulations, decisions, trades, signals, equity curves, insights, custom strategies, market regimes, agent traces and the agents' memory; **pgvector** for the document embeddings used by the knowledge agent. Row-level security isolates each user's data.
 - **Local AI model — Ollama on a team machine.** `qwen2.5:7b` (reasoning, tool calling, JSON routing, writing) and `nomic-embed-text` (embeddings). It is reached from Render through a **Cloudflare Tunnel**, so there is no paid AI API and the data does not go to a third-party model provider.
 - **Market data — Yahoo Finance (yfinance).** A one-time ingestion script loads S&P 500 history into `historical_data`; simulations never call an external API at run time.
 - **Observability — Langfuse (optional, self-hosted).** Traces of every agent run: nodes executed, model calls and tool calls with inputs and outputs.
@@ -199,7 +202,7 @@ flowchart TB
 
 | Agent | Story | What it does | Agentic pattern | Main tools / data |
 |---|---|---|---|---|
-| **explain** | US-20 | Explains the decision of one day. The model chooses which tools to call until it has what it needs. | Tool calling / ReAct | `get_price`, `get_decision`, `get_indicators`, `get_risk_config`, `get_market_regime` |
+| **explain** | US-20 | Explains the decision of one day. The model chooses which tools to call until it has what it needs. | Tool calling / ReAct | `get_price`, `get_decision`, `get_indicators`, `get_risk_config`, `get_market_regime`, `get_ensemble_breakdown` |
 | **chat** | US-22, US-25 | A supervisor classifies each question and routes it to a specialist node; remembers the conversation across sessions. | Router / supervisor, persistent memory, retrieval-augmented memory | `summarize_simulation`, `buy_and_hold_comparison`, glossary, explain and compare graphs |
 | **insights** | US-26 | When a simulation finishes, highlights what matters (best and worst trade, largest drop, buy & hold, early stop) and explains each point in a pop-up. | Event-triggered agent + verification | `get_run_overview`, `find_highlights` |
 | **compare** | US-27 | Compares two of the student's simulations: fetches both in parallel, code computes the differences, the model explains the likely drivers. | Multi-tool orchestration over the student's own data | `list_simulations`, `simulation_slice` |
@@ -212,6 +215,7 @@ flowchart TB
 
 - **Code computes, the model only writes.** Numbers, dates, differences, highlights and selections are computed in Python; the model turns them into plain language. This keeps a small local model (7B) reliable.
 - **Verification before answering.** A `verify` node rejects any number or date not present in the computed facts, comparisons stated the wrong way round and promises about future results; the model gets one retry, then the text is dropped.
+- **Traceable answers (US-31).** The explain graph ends in a deterministic verification step: any sentence with a date or number that is not in the tool results is removed, and the student sees the tools called, the data returned and what was struck out. Every trace is stored in `agent_traces`.
 - **Human in the loop.** No agent runs, saves or changes anything on its own: the what-if runs only after **Run what-if**, and a described setup only pre-fills the form the student then confirms. The original simulation is never modified.
 - **Own data only.** Every tool checks that the simulation, configuration or document belongs to the authenticated student.
 - **On topic only.** Questions unrelated to trading, the student's simulations or the platform, and prompt-injection attempts, get a fixed reply.
@@ -262,14 +266,14 @@ trading_simulator/
 │   │   ├── modules/           one package per feature (routes → service → schema):
 │   │   │                      auth, users, backtest, risk, simulations, decisions, signals,
 │   │   │                      portfolio, results, insights, chat, compare, whatif, setup,
-│   │   │                      report, agent, documents, knowledge
+│   │   │                      report, agent, documents, knowledge, custom_strategies, regime
 │   │   ├── agents/            LangGraph graphs: explain, chat, insights, compare, report,
 │   │   │                      setup, whatif, knowledge + common (llm, scope, tracing)
 │   │   ├── services/          pure computation: historical_data, market_data, indicators,
-│   │   │                      strategy, benchmark
+│   │   │                      strategy (+ ensemble, custom), regime, benchmark
 │   │   └── vectorstore/       embeddings + pgvector repository
-│   ├── migrations/            SQL migrations (001–004)
-│   ├── scripts/               export_agent_graphs, evaluate_knowledge, calibrate_threshold
+│   ├── migrations/            SQL migrations (001–007)
+│   ├── scripts/               export_agent_graphs, evaluate_knowledge, calibrate_threshold, precalculate_regimes
 │   ├── tests/                 pytest, mirrors app/
 │   ├── Dockerfile
 │   └── requirements.txt
@@ -305,7 +309,7 @@ ollama pull nomic-embed-text
 
 ### 2. Database
 
-In the Supabase SQL editor run the files in `backend/migrations/` in order (`001_` to `004_`). `003_` enables `pgvector` and creates `documents` and `document_chunks`.
+In the Supabase SQL editor run the files in `backend/migrations/` in order (`001_` to `007_`). `003_` enables `pgvector` and creates `documents` and `document_chunks`; `005_` to `007_` add market regimes, custom strategies with the ensemble breakdown, and agent traces.
 
 ### 3. Backend
 
@@ -315,6 +319,7 @@ python -m venv venv
 # Windows: .\venv\Scripts\Activate.ps1   ·   Linux/macOS: source venv/bin/activate
 pip install -r requirements.txt
 cp ../.env.example .env        # fill in the values
+python -m scripts.precalculate_regimes   # one time: labels every historical day with its market regime
 uvicorn app.main:app --reload
 ```
 
@@ -367,26 +372,31 @@ The frontend has no environment variables: the API URL is in `frontend/src/envir
 
 ## Data Model
 
+<img width="3845" height="2268" alt="image" src="https://github.com/user-attachments/assets/83367d9d-f03b-4a8f-8113-b4a741ab9015" />
+
 ```text
 User (Supabase Auth)
  ├── backtest_configurations ── risk_configurations
  │        └── simulations
- │              ├── simulation_decisions    (BUY / SELL / HOLD, reason, executed, rejection reason)
+ │              ├── simulation_decisions    (BUY / SELL / HOLD, reason, executed, rejection reason, ensemble breakdown)
  │              ├── simulation_trades       (virtual trades, cash and shares after each one)
- │              ├── simulation_signals      (indicators per day)
+ │              ├── simulation_signals      (indicators and market regime per day)
  │              ├── simulation_equity_curve (portfolio value per day)
  │              ├── simulation_insights     (agent highlights, US-26)
+ │              ├── agent_traces            (tools called, data returned and verification result per explanation, US-31)
  │              └── chat_messages + LangGraph checkpoints (chat memory, US-25)
+ ├── custom_strategies           (student-defined rules: base strategy + validated parameters, US-21)
  ├── documents ── document_chunks (768-d embeddings, pgvector)
  └── kb_messages (knowledge agent history)
 
 historical_data (S&P 500 OHLCV, shared)
+market_regimes (regime label per trading day, shared, US-23)
 simulation_final_values (view: final value of each simulation, used by the history)
 ```
 
-- **Configuration:** asset, period, initial capital, strategies; risk limits in a separate table.
+- **Configuration:** asset, period, initial capital, strategies (built-in ids and snapshots of custom ones); risk limits in a separate table.
 - **Simulation:** status (`RUNNING`, `FINISHED`, `STOPPED_BY_RISK`), start/end time and stop reason.
-- **Decisions** keep the context used to make them, so they can be explained later.
+- **Decisions** keep the context used to make them, so they can be explained later, including the per-strategy breakdown (score, weight and contribution) in `simulation_decisions.breakdown`.
 - **Trades** are virtual; they never correspond to real broker orders.
 
 > The definitive schema lives in the Supabase project and in `backend/migrations/`; this section is a conceptual overview.
@@ -406,19 +416,32 @@ The simulator uses only the historical price of the S&P 500 to decide when to bu
 | **Bollinger Bands** | Bands around a moving average that widen with volatility. | The price touches the lower band. | The price touches the upper band. |
 | **Momentum** | How much the price changed over a recent window. | Momentum turns positive. | Momentum turns negative. |
 
+### Custom strategies (US-21)
+
+A student can create a strategy by choosing a base type (SMA, RSI, Bollinger or Momentum) and adjusting its parameters within validated ranges (for example, the short average must be shorter than the long one). Custom strategies are saved per user, appear next to the built-in ones as `CUSTOM:<name>`, and a snapshot of their parameters is stored with each simulation so past runs stay reproducible.
+
+### Market regime (US-23)
+
+Each day is labelled TRENDING, RANGE_BOUND or HIGH_VOLATILITY using 20-day annualised volatility and the 30-day Kaufman efficiency ratio. The thresholds (80th percentile of volatility, 60th of trend) are learned **only from data before each checkpoint** (walk-forward, retrained every 63 days, first label after 282 days), so there is no look-ahead bias. Labels are versioned (`wf-regime-v1@<checkpoint>`). The regime is context only: strategies never receive it.
+
+### Regime-weighted ensemble (US-24)
+
+With two or more strategies, the engine blends their scores using a fixed, documented weight table per regime (trend-following strategies weigh more in TRENDING, mean-reversion ones in RANGE_BOUND, equal weights in HIGH_VOLATILITY or unknown), renormalised over the strategies selected. The blended score becomes BUY or SELL only past a configurable threshold (default 0.1). A single strategy runs alone, unchanged. Details: [`[docs/ensemble.md](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/ensemble.md)`](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/ensemble.md).
+
 **Buy & hold** is not a selectable strategy: it is the **benchmark** every simulation is compared against (buy on the first day, hold to the end).
 
 ### Risk management (not a strategy)
 
 The risk manager evaluates every decision before it becomes a trade: **stop-loss** (close a position that loses the chosen percentage), **maximum position size** (largest share of capital per trade) and **maximum drawdown** (stop the whole simulation when the loss from the peak reaches the limit). Every rejection is recorded with the rule that triggered it.
 
-Other strategies analysed during the project (MACD, Donchian channel breakout, OBV, moving averages + volume, periodic contributions/DCA, ATR-based position sizing) are listed under [[Future Work](https://claude.ai/chat/77b17778-6b0a-40e7-990d-e773da4e1e43#future-work)](#future-work).
+Other strategies analysed during the project (MACD, Donchian channel breakout, OBV, moving averages + volume, periodic contributions/DCA, ATR-based position sizing) are listed under [[Future Work](https://claude.ai/chat/a1a07acd-a975-4a7a-ab7b-e49cedc21909#future-work)](#future-work).
 
 ---
 
 ## Quality and Evaluation
 
 - **Automated tests (pytest)** for the engine, the API modules and every agent; agents are tested with a scripted fake model, so tests never call Ollama or Supabase.
+- **397 backend tests passing**, including the regime classifier, the ensemble, custom strategies and the verification of explanations.
 - **Router accuracy** of the chat supervisor: 95% (21/22) on the test set.
 - **Hallucination evaluation** of the knowledge agent (20 questions, thresholds not tuned to the results): 19/20 correct behaviour, **0/10 answers given when it should have refused**, 1/10 false refusal. Details: [`[docs/evaluation/hallucination_results.md](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/evaluation/hallucination_results.md)`](https://github.com/CardozoEIA/trading_simulator/blob/main/docs/evaluation/hallucination_results.md).
 - **Endpoint audit:** only register and login are public; protected endpoints return 401 without a token.
@@ -432,15 +455,13 @@ Other strategies analysed during the project (MACD, Donchian channel breakout, O
 - The Cloudflare tunnel is public while it is open.
 - Render's free plan sleeps when idle; the first request can take about a minute.
 - The knowledge agent's single similarity threshold misses some borderline questions (e.g. *walk-forward testing*); Spanish questions score slightly lower against English documents (query rewriting partly compensates).
-- `get_market_regime` is a placeholder until market regime detection is built.
+- Regime labels are precalculated with `python -m scripts.precalculate_regimes`; days before the first checkpoint are labelled UNKNOWN. The regime thresholds and the weight table are documented heuristics, not tuned on results.
 
 ---
 
 ## Future Work
 
-- **Market regime detection (US-23):** classify each period (trending, range-bound, high volatility) with a walk-forward ML model, without look-ahead bias, and give the label to the agents.
-- **Regime-weighted ensemble (US-24):** combine strategies with a documented weight table per regime, and calibrate the engine's score threshold with data.
-- **Custom strategies (US-21):** let students create and save their own rules.
+- **Calibration:** tune the regime thresholds, the weight table and the ensemble threshold with more data and out-of-sample tests.
 - **More strategies:** MACD, Donchian channel breakout, OBV, moving averages + volume, DCA, ATR-based position sizing.
 - **Production model hosting:** move the model off the team machine (GPU host or a hosted API); only the model layer changes, the graphs and tools stay the same.
 - **More assets** beyond the S&P 500.
@@ -518,6 +539,10 @@ A user story is Done when:
 | **RAG** | Retrieval-augmented generation: answering from retrieved documents instead of the model's memory. |
 | **Human-in-the-loop** | The student confirms before an agent's proposal is run or saved. |
 | **Highlight** | A notable point of a finished run, surfaced automatically by the insights agent. |
+| **Market Regime** | The market context of a day: TRENDING, RANGE_BOUND or HIGH_VOLATILITY, learned walk-forward without look-ahead. |
+| **Ensemble** | Blending of several strategies' scores with weights that depend on the market regime. |
+| **Custom Strategy** | A strategy the student builds from a base type (SMA, RSI, Bollinger, Momentum) with validated parameters. |
+| **Trace** | The record of the tools an agent called, the data they returned and what the verification step removed. |
 | **What-if** | Re-running a simulation as a copy with one changed risk limit, then comparing it with the original. |
 
 ---
