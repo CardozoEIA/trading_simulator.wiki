@@ -565,6 +565,7 @@ A user story is Done when:
 | Supabase project | Access by invitation: ask a team member to add your account |
 | Agent demo | The agents need the team machine with Ollama running and the tunnel open; ask the team before testing the live app |
 
+## poster
 [2026-10-30-market-navigator-poster-A1.pdf](https://github.com/user-attachments/files/34655460/2026-10-30-market-navigator-poster-A1.pdf)
 
 > This wiki documents stable technical and conceptual information. The backlog itself lives in GitHub Projects. When the architecture or conventions change, update this page.
